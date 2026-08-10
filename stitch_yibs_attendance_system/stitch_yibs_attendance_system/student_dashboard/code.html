@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YIBS Attend - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#4d2c00",
+                        "on-background": "#001a43",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "academic-gold": "#F4D122",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#3e484f",
+                        "surface-tint": "#00658b",
+                        "outline": "#6e7880",
+                        "tertiary-fixed-dim": "#ffb869",
+                        "surface-container-highest": "#d9e2ff",
+                        "surface-bright": "#faf9ff",
+                        "on-secondary-fixed": "#221b00",
+                        "surface-variant": "#d9e2ff",
+                        "surface-container-high": "#e1e8ff",
+                        "secondary-fixed-dim": "#e7c50c",
+                        "sky-blue": "#1EA7E0",
+                        "primary-fixed": "#c5e7ff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#ccdaff",
+                        "on-tertiary-fixed-variant": "#683d00",
+                        "outline-variant": "#bdc8d0",
+                        "on-primary-fixed-variant": "#004c6a",
+                        "tertiary-fixed": "#ffdcbb",
+                        "primary-fixed-dim": "#7ed0ff",
+                        "on-secondary-container": "#726000",
+                        "on-primary-container": "#00384f",
+                        "background": "#faf9ff",
+                        "secondary-fixed": "#ffe165",
+                        "error-red": "#D32F2F",
+                        "on-secondary-fixed-variant": "#544600",
+                        "secondary-container": "#ffdb2f",
+                        "surface-white": "#FFFFFF",
+                        "on-tertiary-fixed": "#2c1700",
+                        "inverse-surface": "#192f59",
+                        "inverse-primary": "#7ed0ff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1ea7e0",
+                        "inverse-on-surface": "#edf0ff",
+                        "deep-navy": "#192F59",
+                        "surface-container-low": "#f1f3ff",
+                        "secondary": "#6f5d00",
+                        "on-primary-fixed": "#001e2d",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#885200",
+                        "primary": "#00658b",
+                        "surface-container": "#e9edff",
+                        "tertiary-container": "#da8a1f",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#001a43",
+                        "surface": "#faf9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-margin-desktop": "40px",
+                        "unit": "8px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "headline-xl": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-sm": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #faf9ff; color: #001a43; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface-white dark:bg-deep-navy shadow-sm dark:border-b dark:border-outline-variant shadow-md docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-container-margin-mobile md:px-container-margin-desktop py-unit">
+<div class="font-headline-lg-mobile md:text-headline-lg font-bold text-sky-blue dark:text-sky-blue">
+                YIBS Attend
+            </div>
+<div class="flex items-center gap-4">
+<button aria-label="notifications" class="text-primary dark:text-inverse-primary hover:bg-surface-container-low transition-colors duration-200 active:scale-95 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="help" class="text-primary dark:text-inverse-primary hover:bg-surface-container-low transition-colors duration-200 active:scale-95 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden shadow-sm">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A close up professional headshot of a young Cameroonian student smiling warmly. The lighting is bright and even, highlighting their features against a clean, abstract corporate blue background. The aesthetic is modern, approachable, and high-quality, fitting for a university portal avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvI1I3p3SP9wCCNRsgiQSH96dc4GlLvW8hQKSvCNXIHwp5K-KIyBZq2-8IviUXj5W26EsKwM7ZEtn9Ld_UH3v201I836BVkgIitHfxSfOnb6s-oTWsylXBB1-qvMEWj-7msEY5uqbHofnWOWQAphnrHOpDf84aJISx2foULVbmz9_pmf-xsLxTHvbVfwQgzo6mZW3msOjMarFO0F-lABpTJvla_E9YJnV5AmGZRDfsL6VZqXEPc14w"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar (Hidden on Mobile) -->
+<nav class="bg-surface-container-low dark:bg-deep-navy border-r border-outline-variant flat no shadows h-screen w-64 hidden md:flex flex-col">
+<div class="flex flex-col h-full py-6">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary font-bold">Y</div>
+<div>
+<div class="font-headline-md text-headline-md font-extrabold text-deep-navy dark:text-surface-white">YIBS Portal</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Attendance System</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-1 px-2">
+<a class="bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 flex items-center gap-3 px-4 py-3 hover:bg-surface-container-highest transition-all duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined fill">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 flex items-center gap-3 px-4 py-3 hover:bg-surface-container-highest transition-all duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="font-label-md text-label-md">Live Sessions</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 flex items-center gap-3 px-4 py-3 hover:bg-surface-container-highest transition-all duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined">book</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 flex items-center gap-3 px-4 py-3 hover:bg-surface-container-highest transition-all duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 flex items-center gap-3 px-4 py-3 hover:bg-surface-container-highest transition-all duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-auto mb-4">
+<button class="w-full bg-primary text-on-primary rounded-lg py-3 font-label-md text-label-md shadow-md hover:shadow-lg transition-shadow">Start New Session</button>
+</div>
+<div class="px-2 border-t border-outline-variant pt-4">
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 flex items-center gap-3 px-4 py-3 hover:bg-surface-container-highest transition-all duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto p-container-margin-mobile md:p-container-margin-desktop pb-24 md:pb-8">
+<div class="mb-6">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-1">Welcome back, Amadou</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Here is your attendance overview for today.</p>
+</div>
+<!-- Active Session Alert -->
+<div class="bg-surface-white rounded-xl shadow-[0px_4px_20px_rgba(25,47,89,0.05)] border-l-4 border-academic-gold p-5 mb-8 relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-secondary-container opacity-20 rounded-full blur-2xl"></div>
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 relative z-10">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-academic-gold fill text-sm">sensors</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Active Session Now</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-background">Software Engineering 301</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 10:00 AM - 12:00 PM • Dr. Ndi
+                        </p>
+</div>
+<!-- Connected State Button -->
+<button class="w-full sm:w-auto bg-academic-gold text-on-secondary-container hover:bg-secondary-fixed font-label-md text-label-md px-6 py-3 rounded-lg shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">how_to_reg</span>
+                        Mark Present
+                    </button>
+<!-- Off-campus State Button (Hidden for demo, uncomment to see) -->
+<!--
+                    <div class="w-full sm:w-auto flex flex-col items-end">
+                        <button disabled class="w-full sm:w-auto bg-surface-container-high text-outline font-label-md text-label-md px-6 py-3 rounded-lg flex items-center justify-center gap-2 cursor-not-allowed">
+                            <span class="material-symbols-outlined">wifi_off</span>
+                            Mark Present
+                        </button>
+                        <p class="font-label-sm text-label-sm text-error mt-2 text-center sm:text-right">Connect to campus Wi-Fi to check in.</p>
+                    </div>
+                    -->
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-4">Enrolled Courses</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Course Card 1 -->
+<div class="bg-surface-white rounded-xl shadow-[0px_4px_20px_rgba(25,47,89,0.05)] p-card-padding border-l-4 border-primary flex flex-col hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-label-md text-label-md text-on-background font-bold mb-1">Data Structures</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">CS 204 • Mr. Kamga</p>
+</div>
+<div class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-1 rounded-md">
+                            3 Credits
+                        </div>
+</div>
+<div class="mt-auto pt-4 border-t border-surface-container-high flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative w-12 h-12">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary progress-ring__circle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-dashoffset="15" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-label-sm text-label-sm font-bold text-primary">
+                                    85%
+                                </div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Attendance</span>
+<span class="font-label-sm text-label-sm text-on-background font-semibold">17 / 20 Sessions</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="bg-surface-white rounded-xl shadow-[0px_4px_20px_rgba(25,47,89,0.05)] p-card-padding border-l-4 border-error-red flex flex-col hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-label-md text-label-md text-on-background font-bold mb-1">Database Systems</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">CS 305 • Prof. Talla</p>
+</div>
+<div class="bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-1 rounded-md">
+                            Warning
+                        </div>
+</div>
+<div class="mt-auto pt-4 border-t border-surface-container-high flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative w-12 h-12">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-error-red progress-ring__circle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-dashoffset="35" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-label-sm text-label-sm font-bold text-error-red">
+                                    65%
+                                </div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Attendance</span>
+<span class="font-label-sm text-label-sm text-on-background font-semibold">13 / 20 Sessions</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="bg-surface-white rounded-xl shadow-[0px_4px_20px_rgba(25,47,89,0.05)] p-card-padding border-l-4 border-primary flex flex-col hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-label-md text-label-md text-on-background font-bold mb-1">Web Development</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">CS 210 • Mme. Ekoka</p>
+</div>
+<div class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-1 rounded-md">
+                            4 Credits
+                        </div>
+</div>
+<div class="mt-auto pt-4 border-t border-surface-container-high flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative w-12 h-12">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary progress-ring__circle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-dashoffset="8" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-label-sm text-label-sm font-bold text-primary">
+                                    92%
+                                </div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Attendance</span>
+<span class="font-label-sm text-label-sm text-on-background font-semibold">23 / 25 Sessions</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full rounded-t-xl shadow-lg border-t border-outline-variant shadow-[0px_-4px_10px_rgba(0,0,0,0.05)] bg-surface-white dark:bg-deep-navy fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 active:scale-90 transition-all duration-150 w-16" href="#">
+<span class="material-symbols-outlined fill">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-150 w-16" href="#">
+<span class="material-symbols-outlined">wifi_tethering</span>
+<span class="font-label-sm text-label-sm mt-1">Sessions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-150 w-16" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-1">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-150 w-16" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YIBS Attend - Lecturer Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#4d2c00",
+                    "on-background": "#001a43",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "academic-gold": "#F4D122",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#3e484f",
+                    "surface-tint": "#00658b",
+                    "outline": "#6e7880",
+                    "tertiary-fixed-dim": "#ffb869",
+                    "surface-container-highest": "#d9e2ff",
+                    "surface-bright": "#faf9ff",
+                    "on-secondary-fixed": "#221b00",
+                    "surface-variant": "#d9e2ff",
+                    "surface-container-high": "#e1e8ff",
+                    "secondary-fixed-dim": "#e7c50c",
+                    "sky-blue": "#1EA7E0",
+                    "primary-fixed": "#c5e7ff",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#ccdaff",
+                    "on-tertiary-fixed-variant": "#683d00",
+                    "outline-variant": "#bdc8d0",
+                    "on-primary-fixed-variant": "#004c6a",
+                    "tertiary-fixed": "#ffdcbb",
+                    "primary-fixed-dim": "#7ed0ff",
+                    "on-secondary-container": "#726000",
+                    "on-primary-container": "#00384f",
+                    "background": "#faf9ff",
+                    "secondary-fixed": "#ffe165",
+                    "error-red": "#D32F2F",
+                    "on-secondary-fixed-variant": "#544600",
+                    "secondary-container": "#ffdb2f",
+                    "surface-white": "#FFFFFF",
+                    "on-tertiary-fixed": "#2c1700",
+                    "inverse-surface": "#192f59",
+                    "inverse-primary": "#7ed0ff",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#1ea7e0",
+                    "inverse-on-surface": "#edf0ff",
+                    "deep-navy": "#192F59",
+                    "surface-container-low": "#f1f3ff",
+                    "secondary": "#6f5d00",
+                    "on-primary-fixed": "#001e2d",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#885200",
+                    "primary": "#00658b",
+                    "surface-container": "#e9edff",
+                    "tertiary-container": "#da8a1f",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#001a43",
+                    "surface": "#faf9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin-mobile": "16px",
+                    "gutter": "24px",
+                    "container-margin-desktop": "40px",
+                    "unit": "8px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-xl": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "label-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #faf9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0; }
+        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
+        .card-shadow { box-shadow: 0px 4px 20px rgba(25, 47, 89, 0.05); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen overflow-hidden flex">
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="h-screen w-64 hidden md:flex flex-col border-r border-outline-variant bg-surface-container-low dark:bg-deep-navy">
+<div class="flex flex-col h-full py-6">
+<div class="px-6 mb-8 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-surface-white mb-4 flex items-center justify-center overflow-hidden border-2 border-primary-container">
+<img alt="YIBS Logo" class="object-cover w-full h-full" data-alt="A clean, modern logo for YIBS (Yaoundé International Business School) featuring a stylized book and graduation cap in deep navy and sky blue, set against a pristine white background. The design is corporate, trustworthy, and academic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6MkkZMCrhSxhdrq2Efp9OZJ6OpAIoL-6jCIK682wKjaNw_Qo351toCxWceCSfbQKn2DoruJrdwak8-K1G_EHEnYyN6tg-Avi7LnG2T-5k7OFEnxmkDWA9hKs29LtjKvcLTjNsjQ8SXd25kM_KOnkewf2b6mbrfXQCTx318xHXbfJZix207EN9aNoz06pd8ojUUaprExQ6yQrnET-Buxnew3J0Ev-kGR7FEG9rCyzgtR6IHpzsPMum"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-extrabold text-deep-navy dark:text-surface-white">YIBS Portal</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Attendance System</p>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center space-x-3 px-4 py-3 bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined filled">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="font-label-md text-label-md">Live Sessions</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">book</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full flex items-center justify-center space-x-2 bg-academic-gold text-on-secondary-container hover:bg-secondary-fixed transition-colors duration-200 rounded-lg py-3 font-label-md text-label-md shadow-sm mb-4">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Start New Session</span>
+</button>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-50 bg-surface-white dark:bg-deep-navy shadow-sm dark:border-b dark:border-outline-variant flex justify-between items-center w-full px-container-margin-mobile md:px-container-margin-desktop py-unit">
+<div class="flex items-center">
+<span class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-sky-blue dark:text-sky-blue md:hidden mr-4">YIBS Attend</span>
+<!-- Breadcrumb/Title for Desktop -->
+<div class="hidden md:flex items-center text-on-surface-variant">
+<span class="font-label-md text-label-md">Lecturer Portal</span>
+<span class="material-symbols-outlined mx-2 text-[16px]">chevron_right</span>
+<span class="font-label-md text-label-md text-primary">Dashboard</span>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="hidden md:flex items-center bg-surface-container-low rounded-full px-4 py-2 border border-outline-variant focus-within:border-sky-blue focus-within:ring-1 focus-within:ring-sky-blue transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant w-48 outline-none" placeholder="Search courses..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-full active:scale-95 transition-transform hidden md:block">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant cursor-pointer">
+<img alt="User Profile" class="object-cover w-full h-full" data-alt="A professional portrait of a Cameroonian university lecturer, smiling warmly. The subject is wearing modern smart-casual attire suitable for an academic setting. Soft, natural lighting highlights the face against a slightly blurred campus background, emphasizing trust and professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWe0Tblq4kHl48sZklnIsm6w3vkrC9XP-dTYTJSKjR4pmsFgoDhAqVS2ozlL8KA83L8PNSdkFv-IcfkfWhzKFycJXVljs8-5B0Hy5aLJ8ZTcDT2zNwlhpZHf0D7GyGj9uwvzxuGZuEFnfiTx7b_Z-8B-23x9B47L_xMYNY0GwJxbrV-ibOcyyH0RlqygIEoVKrbJHETg0J1D5IhBsDsuCqmSELbZC6ZnvODhg5uPW1i9ZbINMqiyAz"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto p-container-margin-mobile md:p-container-margin-desktop bg-surface">
+<!-- Welcome Banner -->
+<div class="mb-8">
+<h2 class="font-headline-xl text-headline-xl text-on-background mb-2">Welcome back, Dr. Ndi</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Here is your teaching schedule for today, 24th Oct.</p>
+</div>
+<!-- Assigned Courses (Bento Grid Style) -->
+<section class="mb-12">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-background">Your Assigned Courses</h3>
+<a class="font-label-md text-label-md text-sky-blue hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Course Card 1 -->
+<div class="bg-surface-white rounded-xl card-shadow border-l-4 border-l-primary flex flex-col p-card-padding hover:shadow-lg transition-shadow duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-1 rounded-md mb-2 inline-block">CS101</span>
+<h4 class="font-headline-md text-headline-md text-on-background group-hover:text-primary transition-colors">Intro to Computer Science</h4>
+</div>
+<button class="text-on-surface-variant hover:text-sky-blue transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex items-center text-on-surface-variant mb-6 font-body-md text-body-md">
+<span class="material-symbols-outlined text-[18px] mr-2">schedule</span>
+<span>10:00 AM - 12:00 PM</span>
+</div>
+<div class="mt-auto">
+<button class="w-full bg-sky-blue text-surface-white font-label-md text-label-md py-3 rounded-lg hover:bg-primary transition-colors duration-200 active:scale-95 flex justify-center items-center" onclick="document.getElementById('startSessionModal').classList.remove('hidden')">
+<span class="material-symbols-outlined mr-2">power_settings_new</span>
+                                Start Session
+                            </button>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="bg-surface-white rounded-xl card-shadow border-l-4 border-l-academic-gold flex flex-col p-card-padding hover:shadow-lg transition-shadow duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-2 py-1 rounded-md mb-2 inline-block">MGT204</span>
+<h4 class="font-headline-md text-headline-md text-on-background group-hover:text-academic-gold transition-colors">Business Ethics</h4>
+</div>
+<button class="text-on-surface-variant hover:text-sky-blue transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex items-center text-on-surface-variant mb-6 font-body-md text-body-md">
+<span class="material-symbols-outlined text-[18px] mr-2">schedule</span>
+<span>2:00 PM - 4:00 PM</span>
+</div>
+<div class="mt-auto">
+<button class="w-full bg-surface-container-high text-on-surface font-label-md text-label-md py-3 rounded-lg hover:bg-surface-dim transition-colors duration-200 active:scale-95 flex justify-center items-center">
+<span class="material-symbols-outlined mr-2">event_upcoming</span>
+                                Upcoming
+                            </button>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="bg-surface-white rounded-xl card-shadow border-l-4 border-l-outline flex flex-col p-card-padding hover:shadow-lg transition-shadow duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-2 py-1 rounded-md mb-2 inline-block">ENG301</span>
+<h4 class="font-headline-md text-headline-md text-on-background group-hover:text-outline transition-colors">Advanced Comm.</h4>
+</div>
+<button class="text-on-surface-variant hover:text-sky-blue transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex items-center text-on-surface-variant mb-6 font-body-md text-body-md">
+<span class="material-symbols-outlined text-[18px] mr-2">calendar_month</span>
+<span>Tomorrow, 9:00 AM</span>
+</div>
+<div class="mt-auto">
+<button class="w-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md py-3 rounded-lg hover:bg-surface-container-high transition-colors duration-200 active:scale-95 flex justify-center items-center opacity-70 cursor-not-allowed">
+<span class="material-symbols-outlined mr-2">lock</span>
+                                Start Session
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Past Sessions Table -->
+<section class="mb-24 md:mb-8">
+<h3 class="font-headline-md text-headline-md text-on-background mb-6">Recent Past Sessions</h3>
+<div class="bg-surface-white rounded-xl card-shadow overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant border-b border-outline-variant">
+<th class="p-4 font-label-md text-label-md">Date</th>
+<th class="p-4 font-label-md text-label-md">Course</th>
+<th class="p-4 font-label-md text-label-md">Attendance Rate</th>
+<th class="p-4 font-label-md text-label-md text-right">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-surface-container-high hover:bg-surface-bright transition-colors">
+<td class="p-4 font-body-md text-body-md text-on-surface">22 Oct 2023</td>
+<td class="p-4 font-body-md text-body-md text-on-surface font-medium">CS101 - Intro to Computer Science</td>
+<td class="p-4">
+<div class="flex items-center">
+<span class="font-body-md text-body-md text-on-surface mr-3">85%</span>
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 85%"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<a class="font-label-md text-label-md text-sky-blue hover:text-primary transition-colors flex items-center justify-end" href="#">
+                                            View Report <span class="material-symbols-outlined ml-1 text-[16px]">chevron_right</span>
+</a>
+</td>
+</tr>
+<tr class="border-b border-surface-container-high hover:bg-surface-bright transition-colors">
+<td class="p-4 font-body-md text-body-md text-on-surface">20 Oct 2023</td>
+<td class="p-4 font-body-md text-body-md text-on-surface font-medium">MGT204 - Business Ethics</td>
+<td class="p-4">
+<div class="flex items-center">
+<span class="font-body-md text-body-md text-on-surface mr-3">92%</span>
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-sky-blue h-full rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<a class="font-label-md text-label-md text-sky-blue hover:text-primary transition-colors flex items-center justify-end" href="#">
+                                            View Report <span class="material-symbols-outlined ml-1 text-[16px]">chevron_right</span>
+</a>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="p-4 font-body-md text-body-md text-on-surface">18 Oct 2023</td>
+<td class="p-4 font-body-md text-body-md text-on-surface font-medium">CS101 - Intro to Computer Science</td>
+<td class="p-4">
+<div class="flex items-center">
+<span class="font-body-md text-body-md text-on-surface mr-3">78%</span>
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-academic-gold h-full rounded-full" style="width: 78%"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<a class="font-label-md text-label-md text-sky-blue hover:text-primary transition-colors flex items-center justify-end" href="#">
+                                            View Report <span class="material-symbols-outlined ml-1 text-[16px]">chevron_right</span>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-white rounded-t-xl shadow-[0px_-4px_10px_rgba(0,0,0,0.05)] border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined filled">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">wifi_tethering</span>
+<span class="font-label-sm text-label-sm mt-1">Sessions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-1">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<!-- Start Session Modal (Hidden by default) -->
+<div class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-deep-navy/40 backdrop-blur-sm p-4" id="startSessionModal">
+<div class="bg-surface-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden transform transition-all">
+<div class="p-6 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-background">Start Live Session</h3>
+<button class="text-on-surface-variant hover:text-error transition-colors rounded-full p-1 hover:bg-error-container" onclick="document.getElementById('startSessionModal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6">
+<div class="mb-6">
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-1 rounded-md mb-2 inline-block">CS101</span>
+<p class="font-body-md text-body-md text-on-surface font-medium">Intro to Computer Science</p>
+</div>
+<form class="space-y-6">
+<!-- Session Duration -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="duration">Session Duration (Minutes)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">timer</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-white border border-outline-variant rounded-lg focus:border-sky-blue focus:ring-1 focus:ring-sky-blue font-body-md text-body-md text-on-surface transition-all outline-none" id="duration" min="30" step="15" type="number" value="120"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Expected length of the class.</p>
+</div>
+<!-- Present Window -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="window">Attendance Window (Minutes)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">hourglass_top</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-white border border-outline-variant rounded-lg focus:border-sky-blue focus:ring-1 focus:ring-sky-blue font-body-md text-body-md text-on-surface transition-all outline-none" id="window" max="60" min="5" step="5" type="number" value="15"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Time allowed for students to mark 'Present' before being marked 'Late'.</p>
+</div>
+</form>
+</div>
+<div class="p-6 border-t border-outline-variant bg-surface-bright flex justify-end space-x-4">
+<button class="px-6 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="document.getElementById('startSessionModal').classList.add('hidden')">
+                    Cancel
+                </button>
+<button class="px-6 py-2 rounded-lg bg-sky-blue text-surface-white font-label-md text-label-md hover:bg-primary transition-colors flex items-center shadow-md">
+<span class="material-symbols-outlined mr-2 text-[18px]">play_arrow</span>
+                    Initialize Session
+                </button>
+</div>
+</div>
+</div>
+</body></html>

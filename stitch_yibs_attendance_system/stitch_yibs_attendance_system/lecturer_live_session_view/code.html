@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Session - Intro to Economics | YIBS Attend</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#4d2c00",
+                        "on-background": "#001a43",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "academic-gold": "#F4D122",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#3e484f",
+                        "surface-tint": "#00658b",
+                        "outline": "#6e7880",
+                        "tertiary-fixed-dim": "#ffb869",
+                        "surface-container-highest": "#d9e2ff",
+                        "surface-bright": "#faf9ff",
+                        "on-secondary-fixed": "#221b00",
+                        "surface-variant": "#d9e2ff",
+                        "surface-container-high": "#e1e8ff",
+                        "secondary-fixed-dim": "#e7c50c",
+                        "sky-blue": "#1EA7E0",
+                        "primary-fixed": "#c5e7ff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#ccdaff",
+                        "on-tertiary-fixed-variant": "#683d00",
+                        "outline-variant": "#bdc8d0",
+                        "on-primary-fixed-variant": "#004c6a",
+                        "tertiary-fixed": "#ffdcbb",
+                        "primary-fixed-dim": "#7ed0ff",
+                        "on-secondary-container": "#726000",
+                        "on-primary-container": "#00384f",
+                        "background": "#faf9ff",
+                        "secondary-fixed": "#ffe165",
+                        "error-red": "#D32F2F",
+                        "on-secondary-fixed-variant": "#544600",
+                        "secondary-container": "#ffdb2f",
+                        "surface-white": "#FFFFFF",
+                        "on-tertiary-fixed": "#2c1700",
+                        "inverse-surface": "#192f59",
+                        "inverse-primary": "#7ed0ff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1ea7e0",
+                        "inverse-on-surface": "#edf0ff",
+                        "deep-navy": "#192F59",
+                        "surface-container-low": "#f1f3ff",
+                        "secondary": "#6f5d00",
+                        "on-primary-fixed": "#001e2d",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#885200",
+                        "primary": "#00658b",
+                        "surface-container": "#e9edff",
+                        "tertiary-container": "#da8a1f",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#001a43",
+                        "surface": "#faf9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-margin-desktop": "40px",
+                        "unit": "8px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "headline-xl": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-sm": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .table-row-enter {
+            animation: slideIn 0.3s ease-out forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .pulse-pending {
+            animation: pulseBg 2s infinite;
+        }
+        @keyframes pulseBg {
+            0% { background-color: rgba(217, 226, 255, 0.4); }
+            50% { background-color: rgba(217, 226, 255, 0.8); }
+            100% { background-color: rgba(217, 226, 255, 0.4); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Desktop) -->
+<nav class="bg-surface-container-low dark:bg-deep-navy h-screen w-64 hidden md:flex flex-col border-r border-outline-variant py-6 shrink-0 sticky top-0">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center font-bold text-xl">
+                Y
+            </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-extrabold text-deep-navy dark:text-surface-white">YIBS Portal</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Attendance System</p>
+</div>
+</div>
+<div class="flex-1 px-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary-container text-on-primary-container font-semibold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sensors</span>
+<span class="font-label-md text-label-md">Live Sessions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200" href="#">
+<span class="material-symbols-outlined">book</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-full hover:shadow-md transition-all active:scale-95 mb-4">
+                Start New Session
+            </button>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
+<!-- Live Session Header Anchor -->
+<header class="bg-surface-white border-b border-outline-variant sticky top-0 z-40 shadow-sm px-container-margin-mobile md:px-container-margin-desktop py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-error-red animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-error-red uppercase tracking-wider font-bold">Live</span>
+</div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-deep-navy">Intro to Economics</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">ECO101 • Room 302 • Dr. Tabe</p>
+</div>
+<div class="flex items-center gap-6 justify-between md:justify-end bg-surface-container-lowest p-3 md:p-0 rounded-xl md:bg-transparent shadow-sm md:shadow-none border border-outline-variant md:border-none">
+<div class="text-center md:text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Session Timer</p>
+<div class="font-headline-xl text-headline-xl text-primary font-mono tracking-tight" id="session-timer">
+                        00:45:12
+                    </div>
+</div>
+<button class="bg-error-red text-on-error font-label-md text-label-md px-6 py-3 rounded-full shadow-md hover:shadow-lg hover:bg-error transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined">stop_circle</span>
+                    End Session
+                </button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 p-container-margin-mobile md:p-container-margin-desktop overflow-y-auto bg-surface">
+<!-- Bento Stats -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-white p-card-padding rounded-xl shadow-[0px_4px_20px_rgba(25,47,89,0.05)] border-l-4 border-primary">
+<p class="font-label-md text-label-md text-on-surface-variant mb-2">Total Enrolled</p>
+<p class="font-headline-md text-headline-md text-deep-navy">120</p>
+</div>
+<div class="bg-surface-white p-card-padding rounded-xl shadow-[0px_4px_20px_rgba(25,47,89,0.05)] border-l-4 border-emerald-500">
+<p class="font-label-md text-label-md text-on-surface-variant mb-2">Present</p>
+<p class="font-headline-md text-headline-md text-deep-navy">85</p>
+</div>
+<div class="bg-surface-white p-card-padding rounded-xl shadow-[0px_4px_20px_rgba(25,47,89,0.05)] border-l-4 border-academic-gold">
+<p class="font-label-md text-label-md text-on-surface-variant mb-2">Late</p>
+<p class="font-headline-md text-headline-md text-deep-navy">12</p>
+</div>
+<div class="bg-surface-white p-card-padding rounded-xl shadow-[0px_4px_20px_rgba(25,47,89,0.05)] border-l-4 border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant mb-2">Pending / Absent</p>
+<p class="font-headline-md text-headline-md text-deep-navy">23</p>
+</div>
+</div>
+<!-- Attendance Table Card -->
+<div class="bg-surface-white rounded-2xl shadow-[0px_4px_20px_rgba(25,47,89,0.05)] overflow-hidden border border-surface-container-high">
+<div class="p-6 border-b border-surface-container-high flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-deep-navy">Live Roster</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full sm:w-64 pl-10 pr-4 py-2 bg-surface-white border border-outline-variant rounded-full font-body-md text-body-md focus:outline-none focus:border-sky-blue focus:ring-1 focus:ring-sky-blue transition-colors" placeholder="Search student name or ID..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[600px]">
+<thead>
+<tr class="bg-surface-container-low border-b border-surface-container-high">
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant font-semibold">Student Name</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant font-semibold">Matricule</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant font-semibold">Time Logged</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant font-semibold">Status</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant font-semibold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high" id="attendance-list">
+<!-- Populated rows -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a young Cameroonian male student with a neat haircut, wearing a crisp white shirt, softly lit in a bright modern academic setting, light mode aesthetic with white and light blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXXG3lt6eM_-KGuzZdK5XcDQ7lwiMS9OJMEKINMSkfCs-9t2PmGXCi7mcQCx6NfF2pZycvqIgJciX3U-6kNKtBHWJ8592l8WYZQGo1JOMYuSzkoMz4bYTntFzDBJ3sdhCZxt_TA2_CW0AW1OV6TBaztBsesm7lQuT7pczQo8fr-hlevyOfk6Kggt-4rxav0KmjEmWNV3ixjLJ6pyORxtIQg1uwQp5n5ev7XTcRUYar9pP88HQ2ilry"/>
+<span class="font-label-md text-label-md text-on-surface">Amadou Ahidjo</span>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">FE21A001</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">08:02 AM</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-label-sm text-label-sm border border-emerald-200">
+                                        Present
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 opacity-0 group-hover:opacity-100 focus:opacity-100 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-label-md">
+                                            BE
+                                        </div>
+<span class="font-label-md text-label-md text-on-surface">Biya Etoundi</span>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">FE21A045</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">08:15 AM</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md bg-[#FFF9C4] text-[#827717] font-label-sm text-label-sm border border-[#FBC02D]">
+                                        Late
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 opacity-0 group-hover:opacity-100 focus:opacity-100 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group pulse-pending bg-surface-container-low/30">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant opacity-70 grayscale" data-alt="A professional headshot of a young Cameroonian female student with braided hair, wearing a dark blue blouse, softly lit in a modern university library, bright corporate academic light mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVZPpND4VgrrRS620dZwAoRTn0hd7Mqc1ggQKawWwoB1ANoAJ1fLc7GSlUhPiK9oDGnDttfmY3dw9-lwTy1HhUPwnnohr9nC1zL958yKPikTsGleySo81aUj4A2B4JYPNm8OX_J4xm2OVCQ8YL2eJJkKY5W8SCkko3VS30SI7FQTk5trxStQZ1Q_KMLEGIrvR9gTxx9xZkZPlx9yAP58yHSIMwTdBn82BX9Jgl1mbwIQKvtpw6EI0T"/>
+<span class="font-label-md text-label-md text-on-surface">Ndi Florence</span>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">FE21A112</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant text-outline">--:--</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant">
+                                        Pending
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-primary hover:bg-primary-container px-3 py-1 rounded-full text-label-sm font-label-sm transition-colors border border-primary">
+                                        Mark Manually
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full rounded-t-xl shadow-[0px_-4px_10px_rgba(0,0,0,0.05)] border-t border-outline-variant bg-surface-white z-50 flex justify-around items-center px-4 pb-4 pt-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-150 active:scale-90 w-16" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">wifi_tethering</span>
+<span class="font-label-sm text-label-sm">Sessions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-150 active:scale-90 w-16" href="#">
+<span class="material-symbols-outlined mb-1">bar_chart</span>
+<span class="font-label-sm text-label-sm">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-150 active:scale-90 w-16" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple script to make timer tick
+        let seconds = 45 * 60 + 12; // Start at 00:45:12
+        const timerEl = document.getElementById('session-timer');
+        
+        setInterval(() => {
+            seconds++;
+            const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+            const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            timerEl.textContent = `${h}:${m}:${s}`;
+        }, 1000);
+    </script>
+</body></html>
