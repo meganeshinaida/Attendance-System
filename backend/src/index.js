@@ -9,7 +9,13 @@ import { config } from './config.js';
 import authRoutes from './routes/auth.js';
 import userRoutes from './routes/users.js';
 import courseRoutes from './routes/courses.js';
+import sessionRoutes from './routes/sessions.js';
+import attendanceRoutes from './routes/attendance.js';
+import reportRoutes from './routes/reports.js';
+import auditLogRoutes from './routes/auditLogs.js';
+import settingRoutes from './routes/settings.js';
 import seedRoutes from './routes/seed.js';
+import { closeAllExpired } from './services/sessionService.js';
 
 const app = express();
 
@@ -29,6 +35,11 @@ app.get('/api/health', (req, res) => res.json({ ok: true, db: mongoose.connectio
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/courses', courseRoutes);
+app.use('/api/sessions', sessionRoutes);
+app.use('/api/attendance', attendanceRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/audit-logs', auditLogRoutes);
+app.use('/api/settings', settingRoutes);
 app.use('/api/seed', seedRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Not found' }));
@@ -46,6 +57,16 @@ async function start() {
   app.listen(config.port, () => {
     console.log(`[server] YIBS Attendance API listening on http://localhost:${config.port}`);
   });
+
+  // Auto-close expired sessions every 30s
+  setInterval(async () => {
+    try {
+      const n = await closeAllExpired();
+      if (n > 0) console.log(`[server] auto-closed ${n} expired session(s)`);
+    } catch (err) {
+      console.error('[server] auto-close sweep failed:', err.message);
+    }
+  }, 30 * 1000);
 }
 
 start().catch((err) => {
