@@ -1,0 +1,192 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { AppLayout } from '../../layouts/AppLayout';
+import { studentNav } from '../../layouts/nav';
+import { Button } from '../../components/Button';
+import { Badge } from '../../components/Badge';
+import { Icon } from '../../components/Icon';
+import { ProgressRing } from '../../components/ProgressRing';
+import { Spinner } from '../../components/Spinner';
+import { EmptyState } from '../../components/EmptyState';
+import { api } from '../../lib/api';
+import { formatCountdown } from '../../lib/utils';
+import type { Course, Session, StudentHistory } from '../../lib/types';
+
+interface CourseCard extends Course {
+  percentage: number;
+}
+
+interface ActiveSession extends Session {
+  presentWindowEnd: string;
+  secondsRemaining: number;
+  course?: { id: string; code: string; name: string; semester?: string };
+}
+
+export default function StudentDashboard() {
+  const navigate = useNavigate();
+  const [courses, setCourses] = useState<CourseCard[]>([]);
+  const [activeSessions, setActiveSessions] = useState<ActiveSession[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [marking, setMarking] = useState<string | null>(null);
+  const [marked, setMarked] = useState<Record<string, string>>({});
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    try {
+      const [coursesRes, activeRes, historyRes] = await Promise.all([
+        api.get<{ data: Course[] }>('/api/courses'),
+        api.get<{ data: ActiveSession[] }>('/api/sessions/active'),
+        api.get<StudentHistory>('/api/attendance/me'),
+      ]);
+      const pctMap = new Map(historyRes.perCourse.map((c) => [c.courseId, c.percentage]));
+      setCourses(coursesRes.data.map((c) => ({ ...c, percentage: pctMap.get(c.id) || 0 })));
+      setActiveSessions(activeRes.data);
+      setError('');
+    } catch {
+      /* handled */
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    Promise.resolve().then(load);
+    const poll = setInterval(load, 4000);
+    return () => clearInterval(poll);
+  }, [load]);
+
+  const markPresent = async (session: ActiveSession) => {
+    if (marking) return;
+    setMarking(session.id);
+    try {
+      const res = await api.post<{ record: { status: 'present' | 'late' }; alreadyMarked: boolean }>(
+        '/api/attendance/mark',
+        { sessionId: session.id }
+      );
+      setMarked((m) => ({ ...m, [session.id]: res.record.status }));
+      load();
+    } catch (err) {
+      if (err instanceof Error && 'code' in err && (err as { code?: string }).code === 'NOT_ON_CAMPUS') {
+        navigate('/access-denied');
+      } else {
+        setError(err instanceof Error ? err.message : 'Could not mark attendance');
+      }
+    } finally {
+      setMarking(null);
+    }
+  };
+
+  const hasCheckedIn = (sessionId: string) => !!marked[sessionId];
+
+  return (
+    <AppLayout
+      navItems={studentNav}
+      title="My Courses"
+      subtitle="Check in when a session is live"
+    >
+      {loading ? (
+        <Spinner />
+      ) : (
+        <>
+          {error && (
+            <div className="mb-gutter bg-error-container/40 border border-error-container/60 rounded-xl px-4 py-3 text-label-md text-on-error-container">
+              {error}
+            </div>
+          )}
+
+          {activeSessions.length > 0 && (
+            <div className="mb-gutter space-y-4">
+              {activeSessions.map((s) => {
+                const checked = hasCheckedIn(s.id);
+                return (
+                  <div
+                    key={s.id}
+                    className="rounded-xl border border-academic-gold/50 bg-academic-gold/10 p-card-padding relative overflow-hidden"
+                  >
+                    <div className="absolute right-0 top-0 w-24 h-24 bg-academic-gold/20 rounded-bl-full" />
+                    <div className="relative">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="relative flex h-2.5 w-2.5">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-error-red opacity-75" />
+                          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-error-red" />
+                        </span>
+                        <Badge status="late">Active Session Now</Badge>
+                      </div>
+                      <h3 className="font-headline-md text-headline-md text-deep-navy">
+                        {s.course?.name || 'Attendance session'}
+                      </h3>
+                      <p className="text-label-md text-on-surface-variant mb-4">
+                        {s.course?.code} · {s.course?.semester} ·{' '}
+                        <span className="font-mono font-semibold text-error-red">
+                          {formatCountdown(s.secondsRemaining || 0)}
+                        </span>{' '}
+                        remaining
+                      </p>
+                      {checked ? (
+                        <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg px-4 py-3 text-label-md font-semibold text-green-700">
+                          <Icon name="check_circle" filled />
+                          {marked[s.id] === 'present' ? 'Marked Present' : 'Marked Late'}
+                        </div>
+                      ) : (
+                        <Button
+                          variant="gold"
+                          size="lg"
+                          icon="wifi_tethering"
+                          loading={marking === s.id}
+                          onClick={() => markPresent(s)}
+                          className="w-full"
+                        >
+                          Mark Present
+                        </Button>
+                      )}
+                      {!checked && (
+                        <p className="text-label-sm text-on-surface-variant mt-3">
+                          Present window ends at{' '}
+                          {new Date(s.presentWindowEnd).toLocaleTimeString([], {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                          . Must be on campus Wi-Fi.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <h3 className="font-headline-md text-headline-md text-deep-navy mb-4">Enrolled Courses</h3>
+          {courses.length === 0 ? (
+            <div className="bg-surface-white rounded-xl shadow-card">
+              <EmptyState icon="menu_book" title="No courses enrolled" message="Your enrolled courses will appear here." />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter">
+              {courses.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => navigate(`/student/course/${c.id}`)}
+                  className="group text-left bg-surface-white rounded-xl shadow-card border-l-4 border-sky-blue p-card-padding hover:shadow-lg transition-shadow"
+                >
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <Badge status="lecturer">{c.code}</Badge>
+                      <h4 className="font-headline-md text-headline-md text-deep-navy mt-2">{c.name}</h4>
+                      <p className="text-label-sm text-on-surface-variant mt-1">{c.semester || '—'}</p>
+                    </div>
+                    <ProgressRing percentage={c.percentage} size={64} strokeWidth={6} />
+                  </div>
+                  <p className="flex items-center gap-1.5 text-label-sm text-on-surface-variant mt-3">
+                    <Icon name="trending_up" className="text-[16px]" />
+                    {c.percentage}% attendance
+                  </p>
+                </button>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </AppLayout>
+  );
+}
