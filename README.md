@@ -1,4 +1,4 @@
-# Attendance Management System
+﻿# Attendance Management System
 
 Real-time lecture attendance tracking with device-based check-in. Uses RFID/NFC
 device code authentication to verify students are present on campus.
@@ -62,9 +62,9 @@ All seeded users use password `password123`.
 
 | Role     | Email                 |
 | -------- | --------------------- |
-| Admin    | admin@yibs.edu.cm     |
-| Lecturer | lecturer1@yibs.edu.cm |
-| Student  | student1@yibs.edu.cm  |
+| Admin    | admin@yibs.test     |
+| Lecturer | lecturer1@yibs.test |
+| Student  | student1@yibs.test  |
 
 ## Environment Variables
 

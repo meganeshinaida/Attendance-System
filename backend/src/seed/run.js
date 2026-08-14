@@ -1,4 +1,4 @@
-import bcrypt from 'bcryptjs';
+﻿import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 import Course from '../models/Course.js';
@@ -78,7 +78,7 @@ async function runSeed({ reset = false } = {}) {
 
   console.log(`[seed] done. ${userCount} users, ${courseCount} courses.`);
   console.log(`[seed] default password for all seeded accounts: ${DEFAULT_PASSWORD}`);
-  console.log(`[seed] admin@yibs.edu.cm | lecturer1@yibs.edu.cm | student1@yibs.edu.cm`);
+  console.log(`[seed] admin@yibs.test | lecturer1@yibs.test | student1@yibs.test`);
   await mongoose.disconnect();
 }
 
