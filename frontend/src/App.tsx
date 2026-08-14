@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { ProtectedRoute, RoleHome } from './components/ProtectedRoute';
 import { PageLoader } from './components/Spinner';
 import Login from './pages/Login';
+import Register from './pages/Register';
 import AccessDenied from './pages/AccessDenied';
 import NotFound from './pages/NotFound';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -44,6 +45,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginGate />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/access-denied" element={<AccessDenied />} />
           <Route path="/" element={<RootRedirect />} />
 

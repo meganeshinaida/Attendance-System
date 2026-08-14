@@ -1,4 +1,22 @@
 export type Role = 'admin' | 'lecturer' | 'student';
+export type SelfRole = 'lecturer' | 'student';
+
+export interface RegisterPayload {
+  name: string;
+  email: string;
+  password: string;
+  role: SelfRole;
+  studentIdOrStaffId?: string;
+  department?: string;
+}
+
+export interface AuthContextValue {
+  user: User | null;
+  loading: boolean;
+  login: (email: string, password: string, role?: Role) => Promise<void>;
+  register: (data: RegisterPayload) => Promise<void>;
+  logout: () => void;
+}
 
 export interface User {
   id: string;

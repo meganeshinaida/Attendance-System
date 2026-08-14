@@ -1,25 +1,19 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { api, getToken, setToken, clearToken } from '../lib/api';
-import type { User } from '../lib/types';
-
-interface AuthContextValue {
-  user: User | null;
-  loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  logout: () => void;
-}
+import type { AuthContextValue, RegisterPayload, Role, User } from '../lib/types';
 
 const AuthContext = createContext<AuthContextValue>({
   user: null,
   loading: true,
   login: async () => {},
+  register: async () => {},
   logout: () => {},
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(() => !getToken());
+  const [loading, setLoading] = useState(() => !!getToken());
 
   useEffect(() => {
     const token = getToken();
@@ -31,8 +25,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false));
   }, []);
 
-  const login = async (email: string, password: string) => {
-    const res = await api.post<{ token: string; user: User }>('/api/auth/login', { email, password });
+  const login = async (email: string, password: string, role?: Role) => {
+    const res = await api.post<{ token: string; user: User }>('/api/auth/login', {
+      email,
+      password,
+      role,
+    });
+    setToken(res.token);
+    setUser(res.user);
+  };
+
+  const register = async (data: RegisterPayload) => {
+    const res = await api.post<{ token: string; user: User }>('/api/auth/register', data);
     setToken(res.token);
     setUser(res.user);
   };
@@ -44,7 +48,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
   );
 }
 
