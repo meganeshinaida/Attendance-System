@@ -8,6 +8,7 @@ const AuthContext = createContext<AuthContextValue>({
   loading: true,
   login: async () => {},
   register: async () => {},
+  refreshUser: async () => {},
   logout: () => {},
 });
 
@@ -41,6 +42,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(res.user);
   };
 
+  const refreshUser = async () => {
+    const res = await api.get<{ user: User }>('/api/auth/me');
+    setUser(res.user);
+  };
+
   const logout = () => {
     clearToken();
     setUser(null);
@@ -48,7 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, refreshUser, logout }}>
       {children}
     </AuthContext.Provider>
   );

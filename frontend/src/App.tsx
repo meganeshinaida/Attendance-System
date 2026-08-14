@@ -5,6 +5,7 @@ import { ProtectedRoute, RoleHome } from './components/ProtectedRoute';
 import { PageLoader } from './components/Spinner';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Profile from './pages/Profile';
 import AccessDenied from './pages/AccessDenied';
 import NotFound from './pages/NotFound';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -47,6 +48,14 @@ export default function App() {
           <Route path="/login" element={<LoginGate />} />
           <Route path="/register" element={<Register />} />
           <Route path="/access-denied" element={<AccessDenied />} />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute roles={['admin', 'lecturer', 'student']}>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/" element={<RootRedirect />} />
 
           <Route

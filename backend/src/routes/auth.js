@@ -99,4 +99,69 @@ router.get('/me', auth, (req, res) => {
   return res.json({ user: req.user.toSafeObject() });
 });
 
+const updateProfileSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters').optional(),
+  studentIdOrStaffId: z.string().optional().default(''),
+  department: z.string().optional().default(''),
+});
+
+router.put('/profile', auth, async (req, res, next) => {
+  try {
+    const parsed = updateProfileSchema.safeParse(req.body || {});
+    if (!parsed.success) {
+      return res.status(400).json({ message: parsed.error.errors[0].message });
+    }
+    const user = req.user;
+    if (parsed.data.name) user.name = parsed.data.name;
+    if (parsed.data.studentIdOrStaffId !== undefined) {
+      user.studentIdOrStaffId = parsed.data.studentIdOrStaffId;
+    }
+    if (parsed.data.department !== undefined) user.department = parsed.data.department;
+    await user.save();
+    await logAudit({
+      userId: user._id.toString(),
+      userName: user.name,
+      userRole: user.role,
+      action: 'PROFILE_UPDATED',
+      target: user.email,
+      ipAddress: getClientIp(req),
+    });
+    return res.json({ user: user.toSafeObject() });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, 'Current password is required'),
+  newPassword: z.string().min(6, 'New password must be at least 6 characters'),
+});
+
+router.put('/password', auth, async (req, res, next) => {
+  try {
+    const parsed = changePasswordSchema.safeParse(req.body || {});
+    if (!parsed.success) {
+      return res.status(400).json({ message: parsed.error.errors[0].message });
+    }
+    const user = req.user;
+    const valid = await bcrypt.compare(parsed.data.currentPassword, user.passwordHash);
+    if (!valid) {
+      return res.status(400).json({ message: 'Current password is incorrect' });
+    }
+    user.passwordHash = await bcrypt.hash(parsed.data.newPassword, 10);
+    await user.save();
+    await logAudit({
+      userId: user._id.toString(),
+      userName: user.name,
+      userRole: user.role,
+      action: 'PASSWORD_CHANGED',
+      target: user.email,
+      ipAddress: getClientIp(req),
+    });
+    return res.json({ message: 'Password updated successfully' });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 export default router;
