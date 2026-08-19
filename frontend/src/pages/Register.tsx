@@ -6,6 +6,7 @@ import { Icon } from '../components/Icon';
 import { cn } from '../lib/utils';
 import type { SelfRole } from '../lib/types';
 import campusImg from '../assets/campus.jpg';
+import logoImg from '../assets/yibslogo-removebg-preview.png';
 
 const roleOptions = [
   { key: 'student', label: 'Student', hint: 'Mark your attendance in class', icon: 'face' },
@@ -82,9 +83,7 @@ export default function Register() {
 
         <div className="flex flex-col gap-5 p-card-padding md:p-8">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 bg-surface-container-high rounded-lg flex items-center justify-center text-sky-blue">
-              <Icon name="domain" className="text-[24px]" />
-            </div>
+            <img src={logoImg} alt="YIBS" className="h-11 w-auto" />
             <div>
               <h1 className="font-headline-md text-headline-md text-deep-navy font-extrabold">
                 Create account

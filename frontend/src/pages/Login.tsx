@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { cn } from '../lib/utils';
+import logoImg from '../assets/yibslogo-removebg-preview.png';
 
 type LoginMode = 'student' | 'staff';
 
@@ -40,9 +41,7 @@ export default function Login() {
       <div className="relative w-full max-w-[440px]">
         {/* Header Branding */}
         <div className="flex flex-col items-center mb-8">
-          <div className="w-20 h-20 bg-deep-navy rounded-full flex items-center justify-center shadow-lg mb-4">
-            <Icon name="school" className="text-[40px] text-on-primary" />
-          </div>
+          <img src={logoImg} alt="YIBS Logo" className="h-20 w-auto mb-4" />
           <h1 className="font-extrabold text-headline-lg text-deep-navy text-center">
             Yaoundé International Business School
           </h1>

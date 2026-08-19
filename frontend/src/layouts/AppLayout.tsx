@@ -4,6 +4,7 @@ import { cn } from '../lib/utils';
 import { Icon } from '../components/Icon';
 import { Avatar } from '../components/Avatar';
 import { useAuth } from '../context/AuthContext';
+import logoImg from '../assets/yibslogo-removebg-preview.png';
 
 export interface NavItem {
   to: string;
@@ -29,9 +30,7 @@ export function AppLayout({ navItems, title, subtitle, children, headerActions, 
       <aside className="h-screen w-64 hidden md:flex flex-col bg-surface-container-low border-r border-outline-variant py-6 shrink-0 sticky top-0">
         <div className="px-6 mb-8">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-extrabold text-xl">
-              Y
-            </div>
+            <img src={logoImg} alt="YIBS" className="h-10 w-auto" />
             <div>
               <h1 className="font-headline-md text-headline-md font-extrabold text-deep-navy leading-tight">
                 YIBS Portal
