@@ -29,6 +29,7 @@ export default function StudentDashboard() {
   const [loading, setLoading] = useState(true);
   const [marking, setMarking] = useState<string | null>(null);
   const [marked, setMarked] = useState<Record<string, string>>({});
+  const [qrInputs, setQrInputs] = useState<Record<string, string>>({});
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
@@ -57,11 +58,17 @@ export default function StudentDashboard() {
 
   const markPresent = async (session: ActiveSession) => {
     if (marking) return;
+    const qrToken = qrInputs[session.id] || '';
+    if (!qrToken.trim()) {
+      setError('Please enter the QR code displayed by your lecturer.');
+      return;
+    }
     setMarking(session.id);
+    setError('');
     try {
       const res = await api.post<{ record: { status: 'present' | 'late' }; alreadyMarked: boolean }>(
         '/api/attendance/mark',
-        { sessionId: session.id }
+        { sessionId: session.id, qrToken }
       );
       setMarked((m) => ({ ...m, [session.id]: res.record.status }));
       load();
@@ -128,16 +135,29 @@ export default function StudentDashboard() {
                           {marked[s.id] === 'present' ? 'Marked Present' : 'Marked Late'}
                         </div>
                       ) : (
-                        <Button
-                          variant="gold"
-                          size="lg"
-                          icon="wifi_tethering"
-                          loading={marking === s.id}
-                          onClick={() => markPresent(s)}
-                          className="w-full"
-                        >
-                          Mark Present
-                        </Button>
+                        <div className="space-y-3">
+                          <div>
+                            <label className="text-label-sm text-on-surface-variant mb-1 block font-medium">
+                              Enter QR code from lecturer
+                            </label>
+                            <input
+                              value={qrInputs[s.id] || ''}
+                              onChange={(e) => setQrInputs((prev) => ({ ...prev, [s.id]: e.target.value }))}
+                              placeholder="Paste or type the QR code here"
+                              className="w-full px-4 py-2.5 bg-surface-white border border-deep-navy/20 rounded-lg focus:border-sky-blue focus:ring-1 focus:ring-sky-blue outline-none text-label-md font-mono"
+                            />
+                          </div>
+                          <Button
+                            variant="gold"
+                            size="lg"
+                            icon="wifi_tethering"
+                            loading={marking === s.id}
+                            onClick={() => markPresent(s)}
+                            className="w-full"
+                          >
+                            Mark Present
+                          </Button>
+                        </div>
                       )}
                       {!checked && (
                         <p className="text-label-sm text-on-surface-variant mt-3">
