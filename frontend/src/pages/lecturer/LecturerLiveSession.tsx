@@ -141,6 +141,8 @@ export default function LecturerLiveSession() {
 
   const { session, course, stats, roster } = data;
   const percentage = stats.totalEnrolled > 0 ? ((stats.present + stats.late) / stats.totalEnrolled) * 100 : 0;
+  const absentStudents = roster.filter((e) => e.status === 'pending');
+  const nextAbsent = absentStudents[0] || null;
   const recentCheckins = roster.filter((e) => e.status === 'present' || e.status === 'late').slice(0, 5);
 
   return (
@@ -249,6 +251,53 @@ export default function LecturerLiveSession() {
 
         {/* Right Panel: Stats & Recent Check-ins */}
         <div className="w-[360px] flex flex-col gap-4">
+          {/* Manual Attendance Carousel */}
+          <div className="bg-surface-white rounded-2xl shadow-card p-5">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-bold text-title-md text-on-surface">Manual Attendance</h3>
+              <span className="text-label-sm text-on-surface-variant font-mono">
+                {absentStudents.length} remaining
+              </span>
+            </div>
+            {nextAbsent ? (
+              <div className="flex flex-col items-center text-center">
+                <Avatar name={nextAbsent.name} className="w-14 h-14 text-title-lg mb-2" />
+                <p className="font-bold text-headline-sm text-on-surface mb-0.5">{nextAbsent.name}</p>
+                <p className="text-label-sm text-on-surface-variant mb-4">
+                  {nextAbsent.matricule || nextAbsent.email.split('@')[0]}
+                </p>
+                <div className="flex gap-2 w-full">
+                  <button
+                    onClick={() => editStatus(nextAbsent, 'present')}
+                    className="flex-1 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-700 font-bold text-label-md hover:bg-emerald-500/20 transition-colors"
+                  >
+                    Present
+                  </button>
+                  <button
+                    onClick={() => editStatus(nextAbsent, 'late')}
+                    className="flex-1 py-2.5 rounded-xl bg-academic-gold/15 text-tertiary font-bold text-label-md hover:bg-academic-gold/25 transition-colors"
+                  >
+                    Late
+                  </button>
+                  <button
+                    onClick={() => editStatus(nextAbsent, 'absent')}
+                    className="flex-1 py-2.5 rounded-xl bg-error-container/40 text-error-red font-bold text-label-md hover:bg-error-container/60 transition-colors"
+                  >
+                    Absent
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col items-center py-4 text-center">
+                <div className="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center mb-2">
+                  <Icon name="check_circle" className="text-[28px] text-emerald-600" />
+                </div>
+                <p className="font-bold text-title-md text-on-surface">All accounted for</p>
+                <p className="text-label-sm text-on-surface-variant mt-1">Every student has been marked.</p>
+              </div>
+            )}
+          </div>
+
           {/* Check-in Progress */}
           <div className="bg-surface-white rounded-2xl shadow-card p-6 relative overflow-hidden">
             <h3 className="font-bold text-title-md text-on-surface mb-4">Check-in Progress</h3>

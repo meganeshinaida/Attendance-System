@@ -81,7 +81,7 @@ interface IconProps {
   filled?: boolean;
 }
 
-export function Icon({ name, className }: IconProps) {
+export function Icon({ name, className, filled }: IconProps) {
   const Glyph = ICONS[name] || MdHelpOutline;
-  return <Glyph aria-hidden className={cn('inline-block select-none', className)} />;
+  return <Glyph aria-hidden fill={filled ? 'currentColor' : 'none'} className={cn('inline-block select-none', className)} />;
 }
