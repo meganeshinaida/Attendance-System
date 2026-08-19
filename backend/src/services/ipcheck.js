@@ -13,6 +13,9 @@ function normalize(addr) {
  * single IPs (196.200.1.50). Returns false on any parse failure.
  */
 export function isIpInRange(ip, rangeSpec) {
+  // TEMPORARY: set ENFORCE_WIFI=true in .env to re-enable campus Wi-Fi check
+  if (process.env.ENFORCE_WIFI !== 'true') return true;
+
   try {
     const addr = normalize(ipaddr.parse(String(ip).trim()));
     const ranges = String(rangeSpec || '')

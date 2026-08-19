@@ -5,7 +5,7 @@ import User from '../models/User.js';
 import Course from '../models/Course.js';
 import { auth, requireRole } from '../middleware/auth.js';
 import { logAudit, getClientIp } from '../services/audit.js';
-import { syncUserCourses } from '../services/courseSync.js';
+import { syncUserCourses, assignLecturer } from '../services/courseSync.js';
 
 const router = Router();
 router.use(auth, requireRole('admin'));
@@ -76,6 +76,11 @@ router.post('/', async (req, res, next) => {
     if (parsed.courses.length && parsed.role === 'student') {
       await syncUserCourses(user._id, parsed.courses);
     }
+    if (parsed.courses.length && parsed.role === 'lecturer') {
+      for (const courseId of parsed.courses) {
+        await assignLecturer(courseId, user._id);
+      }
+    }
 
     await logAudit({
       userId: req.userId,
@@ -115,6 +120,18 @@ router.put('/:id', async (req, res, next) => {
 
     if (Array.isArray(courses) && user.role === 'student') {
       await syncUserCourses(user._id, courses);
+    }
+    if (Array.isArray(courses) && user.role === 'lecturer') {
+      const oldIds = (user.courses || []).map(String);
+      const newIds = courses.map(String);
+      const removed = oldIds.filter((id) => !newIds.includes(id));
+      const added = newIds.filter((id) => !oldIds.includes(id));
+      for (const courseId of removed) {
+        await assignLecturer(courseId, null);
+      }
+      for (const courseId of added) {
+        await assignLecturer(courseId, user._id);
+      }
     }
 
     await logAudit({

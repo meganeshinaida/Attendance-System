@@ -110,7 +110,7 @@ export default function ManageUsers() {
           role: form.role,
           studentIdOrStaffId: form.studentIdOrStaffId,
           department: form.department,
-          courses: form.role === 'student' ? form.courses : [],
+          courses: form.courses,
         };
         if (form.password) body.password = form.password;
         await api.put(`/api/users/${editing.id}`, body);
@@ -338,9 +338,11 @@ export default function ManageUsers() {
             </div>
           </div>
 
-          {form.role === 'student' && (
+          {(form.role === 'student' || form.role === 'lecturer') && (
             <div>
-              <label className="block text-label-sm font-semibold text-on-surface mb-2">Enrolled courses</label>
+              <label className="block text-label-sm font-semibold text-on-surface mb-2">
+                {form.role === 'student' ? 'Enrolled courses' : 'Assigned courses'}
+              </label>
               <div className="max-h-40 overflow-y-auto border border-outline/30 rounded-lg p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {courses.map((c) => (
                   <label key={c.id} className="flex items-center gap-2 text-label-md cursor-pointer hover:bg-surface-container-low rounded px-2 py-1">
