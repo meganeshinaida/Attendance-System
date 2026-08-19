@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import crypto from 'crypto';
 
 const sessionSchema = new mongoose.Schema(
   {
@@ -10,9 +11,17 @@ const sessionSchema = new mongoose.Schema(
     status: { type: String, enum: ['active', 'closed'], default: 'active', index: true },
     allowedIpRange: { type: String, default: '' },
     endedAt: { type: Date },
+    qrToken: { type: String },
+    qrExpiresAt: { type: Date },
   },
   { timestamps: true }
 );
+
+sessionSchema.methods.generateQrToken = function (ttlSeconds = 15) {
+  this.qrToken = crypto.randomBytes(24).toString('base64url');
+  this.qrExpiresAt = new Date(Date.now() + ttlSeconds * 1000);
+  return { token: this.qrToken, expiresAt: this.qrExpiresAt };
+};
 
 sessionSchema.methods.toJSON = function () {
   return {

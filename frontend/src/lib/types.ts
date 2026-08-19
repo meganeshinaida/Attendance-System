@@ -24,7 +24,7 @@ export interface PasswordChangePayload {
 export interface AuthContextValue {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string, role?: Role) => Promise<void>;
+  login: (identifier: string, password: string, role?: Role) => Promise<void>;
   register: (data: RegisterPayload) => Promise<void>;
   refreshUser: () => Promise<void>;
   logout: () => void;

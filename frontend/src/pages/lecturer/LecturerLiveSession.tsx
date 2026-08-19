@@ -1,22 +1,42 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { QRCodeSVG } from 'qrcode.react';
 import { AppLayout } from '../../layouts/AppLayout';
 import { lecturerNav } from '../../layouts/nav';
 import { Button } from '../../components/Button';
 import { Badge } from '../../components/Badge';
 import { Icon } from '../../components/Icon';
+import { Avatar } from '../../components/Avatar';
 import { Spinner } from '../../components/Spinner';
-import { StatCard } from '../../components/StatCard';
 import { api } from '../../lib/api';
 import { formatCountdown, formatTime } from '../../lib/utils';
 import type { SessionRoster, RosterEntry } from '../../lib/types';
 
-const statusBadge: Record<RosterEntry['status'], string> = {
-  present: 'present',
-  late: 'late',
-  absent: 'absent',
-  pending: 'pending',
-};
+const ARC_LENGTH = 125;
+
+function ProgressArc({ percentage }: { percentage: number }) {
+  const offset = ARC_LENGTH - (ARC_LENGTH * Math.min(percentage, 100)) / 100;
+  return (
+    <svg className="w-full h-full" viewBox="0 0 100 50">
+      <path
+        className="stroke-surface-container-high"
+        d="M 10,50 A 40,40 0 0,1 90,50"
+        fill="none"
+        strokeWidth="12"
+        strokeLinecap="round"
+      />
+      <path
+        className="stroke-sky-blue drop-shadow-md transition-all duration-1000 ease-out"
+        d="M 10,50 A 40,40 0 0,1 90,50"
+        fill="none"
+        strokeWidth="12"
+        strokeLinecap="round"
+        strokeDasharray={ARC_LENGTH}
+        strokeDashoffset={offset}
+      />
+    </svg>
+  );
+}
 
 export default function LecturerLiveSession() {
   const { id } = useParams<{ id: string }>();
@@ -25,8 +45,11 @@ export default function LecturerLiveSession() {
   const [error, setError] = useState('');
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [closing, setClosing] = useState(false);
+  const [qrToken, setQrToken] = useState('');
+  const [qrCountdown, setQrCountdown] = useState(0);
   const [editingId, setEditingId] = useState<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const qrTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -43,6 +66,16 @@ export default function LecturerLiveSession() {
     }
   }, [id]);
 
+  const rotateQr = useCallback(async () => {
+    try {
+      const res = await api.post<{ token: string; expiresAt: string }>(`/api/sessions/${id}/qr`, { ttl: 15 });
+      setQrToken(res.token);
+      setQrCountdown(15);
+    } catch {
+      // silently fail if not owner
+    }
+  }, [id]);
+
   useEffect(() => {
     Promise.resolve().then(load);
     const poll = setInterval(load, 4000);
@@ -53,9 +86,21 @@ export default function LecturerLiveSession() {
     timerRef.current = setInterval(() => {
       setSecondsLeft((s) => (s > 0 ? s - 1 : 0));
     }, 1000);
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
+    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+  }, []);
+
+  useEffect(() => {
+    if (data?.session.status !== 'active') return;
+    rotateQr();
+    const refresh = setInterval(() => rotateQr(), 15000);
+    return () => clearInterval(refresh);
+  }, [data?.session.status, rotateQr]);
+
+  useEffect(() => {
+    qrTimerRef.current = setInterval(() => {
+      setQrCountdown((s) => (s > 0 ? s - 1 : 0));
+    }, 1000);
+    return () => { if (qrTimerRef.current) clearInterval(qrTimerRef.current); };
   }, []);
 
   const closeSession = async () => {
@@ -74,11 +119,7 @@ export default function LecturerLiveSession() {
 
   const editStatus = async (entry: RosterEntry, status: 'present' | 'late' | 'absent') => {
     try {
-      await api.post('/api/attendance/manual', {
-        sessionId: id,
-        studentId: entry.studentId,
-        status,
-      });
+      await api.post('/api/attendance/manual', { sessionId: id, studentId: entry.studentId, status });
       setEditingId(null);
       load();
     } catch (err) {
@@ -95,61 +136,177 @@ export default function LecturerLiveSession() {
   }
 
   const { session, course, stats, roster } = data;
+  const percentage = stats.totalEnrolled > 0 ? ((stats.present + stats.late) / stats.totalEnrolled) * 100 : 0;
+  const recentCheckins = roster.filter((e) => e.status === 'present' || e.status === 'late').slice(0, 5);
 
   return (
-    <AppLayout
-      navItems={lecturerNav}
-      title={course?.name || 'Live Session'}
-      subtitle={`${course?.code || ''} · Started ${formatTime(session.startTime)}`}
-      headerActions={
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2 bg-error-container/40 border border-error-container/40 rounded-lg px-3 py-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-error-red opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-error-red" />
+    <AppLayout navItems={lecturerNav} title="Live Session" subtitle="">
+      {/* Header Section */}
+      <div className="flex items-center justify-between mb-6 relative">
+        <div className="flex items-center gap-3 relative z-10">
+          <div className="relative flex items-center justify-center w-12 h-12 rounded-full bg-error-container text-on-error-container">
+            <span className="absolute animate-ping opacity-20 text-[32px]">
+              <Icon name="wifi" />
             </span>
-            <span className="font-mono font-bold text-headline-md text-error-red">
-              {formatCountdown(secondsLeft)}
-            </span>
+            <Icon name="wifi" className="relative z-10" />
           </div>
+          <div>
+            <h1 className="font-extrabold text-headline-lg text-on-background tracking-tight mb-0.5">
+              {course?.name || 'Session'}
+            </h1>
+            <div className="flex items-center gap-2 text-label-md text-on-surface-variant flex-wrap">
+              <span>{course?.code}</span>
+              <span className="w-1 h-1 rounded-full bg-outline-variant" />
+              <span>Started {formatTime(session.startTime)}</span>
+              <span className="w-1 h-1 rounded-full bg-outline-variant" />
+              <Badge status="active" className="uppercase tracking-widest text-[10px] font-bold">
+                Live Session
+              </Badge>
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 relative z-10">
           <Button variant="danger" size="md" icon="stop_circle" loading={closing} onClick={closeSession}>
             End Session
           </Button>
         </div>
-      }
-    >
+      </div>
+
       {error && (
-        <div className="mb-gutter bg-error-container/40 border border-error-container/60 rounded-xl px-4 py-3 text-label-md text-on-error-container">
+        <div className="mb-4 bg-error-container/40 border border-error-container/60 rounded-xl px-4 py-3 text-label-md text-on-error-container">
           {error}
         </div>
       )}
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-gutter mb-gutter">
-        <StatCard label="Total Enrolled" value={stats.totalEnrolled} icon="group" tint="bg-sky-blue/5" iconColor="text-sky-blue" />
-        <StatCard label="Present" value={stats.present} icon="how_to_reg" tint="bg-emerald-50" iconColor="text-emerald-600" />
-        <StatCard label="Late" value={stats.late} icon="schedule" tint="bg-academic-gold/10" iconColor="text-tertiary" />
-        <StatCard
-          label="Not yet checked in"
-          value={stats.pending}
-          icon="hourglass_top"
-          tint="bg-surface-container-low"
-          iconColor="text-on-surface-variant"
-          footer={
-            <span className="text-label-sm text-on-surface-variant">
-              {stats.absent} absent after close
-            </span>
-          }
-        />
+      {/* Split Layout: QR Left, Stats Right */}
+      <div className="flex gap-6 flex-1">
+        {/* Left Panel: QR Code */}
+        <div className="flex-1 flex flex-col items-center justify-center bg-surface-white rounded-2xl shadow-card p-8 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-sky-blue/5 to-transparent animate-pulse" />
+
+          <div className="text-center mb-6 relative z-10">
+            <h2 className="font-bold text-headline-md text-on-surface mb-1">Scan to Log Attendance</h2>
+            <p className="text-body-md text-on-surface-variant">Display this QR code for students to scan.</p>
+          </div>
+
+          {qrToken ? (
+            <div className="relative bg-surface-white p-4 rounded-xl shadow-md border border-outline-variant/20 w-[320px] h-[320px] flex items-center justify-center z-10">
+              {/* Scanning line animation */}
+              <div className="absolute top-0 left-0 w-full h-0.5 bg-sky-blue shadow-[0_0_12px_2px_rgba(30,167,224,0.4)] animate-[scan_3s_ease-in-out_infinite] opacity-50 z-20 pointer-events-none" />
+
+              <QRCodeSVG
+                value={qrToken}
+                size={272}
+                bgColor="#ffffff"
+                fgColor="#192f59"
+                level="M"
+                includeMargin={false}
+                className="relative z-10"
+              />
+
+              {/* Corner markers */}
+              <div className="absolute top-3 left-3 w-6 h-6 border-t-[3px] border-l-[3px] border-deep-navy rounded-tl-md z-10" />
+              <div className="absolute top-3 right-3 w-6 h-6 border-t-[3px] border-r-[3px] border-deep-navy rounded-tr-md z-10" />
+              <div className="absolute bottom-3 left-3 w-6 h-6 border-b-[3px] border-l-[3px] border-deep-navy rounded-bl-md z-10" />
+              <div className="absolute bottom-3 right-3 w-6 h-6 border-b-[3px] border-r-[3px] border-deep-navy rounded-br-md z-10" />
+            </div>
+          ) : (
+            <div className="w-[320px] h-[320px] rounded-xl border-2 border-dashed border-outline-variant flex items-center justify-center">
+              <Spinner />
+            </div>
+          )}
+
+          <div className="mt-4 flex items-center justify-center gap-2 text-label-md text-on-surface-variant bg-surface-container-low py-2 px-4 rounded-full z-10">
+            <Icon name="refresh" className="text-[18px] text-deep-navy animate-spin" />
+            Code refreshes automatically in {qrCountdown}s
+          </div>
+
+          {/* Countdown badge */}
+          <div className="absolute top-4 right-4 bg-error-container/40 border border-error-container/40 rounded-lg px-3 py-2 z-10">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-error-red opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-error-red" />
+              </span>
+              <span className="font-mono font-bold text-headline-md text-error-red">
+                {formatCountdown(secondsLeft)}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Panel: Stats & Recent Check-ins */}
+        <div className="w-[360px] flex flex-col gap-4">
+          {/* Check-in Progress */}
+          <div className="bg-surface-white rounded-2xl shadow-card p-6 relative overflow-hidden">
+            <h3 className="font-bold text-title-md text-on-surface mb-4">Check-in Progress</h3>
+            <div className="flex items-end gap-2 mb-1">
+              <span className="font-extrabold text-headline-lg text-deep-navy tabular-nums tracking-tighter">
+                {stats.present + stats.late}
+              </span>
+              <span className="font-bold text-headline-md text-on-surface-variant/50 tabular-nums mb-0.5">
+                / {stats.totalEnrolled}
+              </span>
+            </div>
+            <p className="text-label-md text-on-surface-variant uppercase tracking-widest mb-4">
+              Students Present
+            </p>
+            <div className="w-full h-[100px] relative">
+              <ProgressArc percentage={percentage} />
+              <div className="absolute bottom-0 w-full text-center font-bold text-headline-md text-on-surface">
+                {Math.round(percentage)}%
+              </div>
+            </div>
+          </div>
+
+          {/* Recent Check-ins */}
+          <div className="bg-surface-white rounded-2xl shadow-card p-4 flex-1 flex flex-col min-h-0">
+            <div className="flex items-center justify-between mb-3 px-1">
+              <h3 className="font-bold text-title-md text-on-surface">Recent Check-ins</h3>
+              <span className="relative flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-blue opacity-75" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-blue" />
+              </span>
+            </div>
+            <div className="flex-1 overflow-y-auto space-y-2">
+              {recentCheckins.length === 0 ? (
+                <p className="text-label-sm text-on-surface-variant text-center py-4">
+                  No check-ins yet. Waiting for students...
+                </p>
+              ) : (
+                recentCheckins.map((entry, i) => (
+                  <div
+                    key={entry.studentId}
+                    className="flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors"
+                    style={{ animationDelay: `${i * 100}ms` }}
+                  >
+                    <Avatar name={entry.name} className="w-10 h-10 text-label-sm" />
+                    <div className="flex flex-col flex-1 min-w-0">
+                      <span className="text-label-md text-on-surface truncate font-semibold">
+                        {entry.name}
+                      </span>
+                      <span className="text-caption text-on-surface-variant font-mono">
+                        ID: {entry.matricule || entry.email.split('@')[0]}
+                      </span>
+                    </div>
+                    <Badge status={entry.status} className="text-[10px]">
+                      {entry.status}
+                    </Badge>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div className="bg-surface-white rounded-xl shadow-card overflow-hidden">
+      {/* Full Roster Table (below the split) */}
+      <div className="bg-surface-white rounded-2xl shadow-card overflow-hidden mt-6">
         <div className="px-4 py-3 border-b border-outline-variant/20 flex items-center justify-between">
-          <h3 className="font-headline-md text-headline-md text-deep-navy">Live Roster</h3>
+          <h3 className="font-bold text-headline-md text-deep-navy">Full Roster</h3>
           <span className="text-label-sm text-on-surface-variant">
             Present window ends{' '}
-            {formatTime(
-              new Date(new Date(session.startTime).getTime() + session.presentWindowMinutes * 60000).toISOString()
-            )}
+            {formatTime(new Date(new Date(session.startTime).getTime() + session.presentWindowMinutes * 60000).toISOString())}
           </span>
         </div>
         <div className="overflow-x-auto">
@@ -172,7 +329,7 @@ export default function LecturerLiveSession() {
                   </td>
                   <td className="px-4 py-3 text-label-md text-on-surface-variant">{entry.matricule || '—'}</td>
                   <td className="px-4 py-3">
-                    <Badge status={statusBadge[entry.status]}>
+                    <Badge status={entry.status}>
                       {entry.status === 'pending' ? 'Not yet checked in' : entry.status}
                     </Badge>
                   </td>
@@ -202,6 +359,14 @@ export default function LecturerLiveSession() {
           </table>
         </div>
       </div>
+
+      <style>{`
+        @keyframes scan {
+          0% { top: 0; }
+          50% { top: 100%; }
+          100% { top: 0; }
+        }
+      `}</style>
     </AppLayout>
   );
 }

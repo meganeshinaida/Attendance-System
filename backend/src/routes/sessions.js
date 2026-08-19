@@ -230,4 +230,24 @@ router.post('/:id/close', requireRole('lecturer', 'admin'), async (req, res, nex
   }
 });
 
+// POST /api/sessions/:id/qr — rotate QR token (lecturer only)
+router.post('/:id/qr', requireRole('lecturer', 'admin'), async (req, res, next) => {
+  try {
+    const session = await Session.findById(req.params.id);
+    if (!session) return res.status(404).json({ message: 'Session not found' });
+    if (!isOwner(session, req.user)) {
+      return res.status(403).json({ message: 'Forbidden: you do not own this session' });
+    }
+    if (session.status !== 'active') {
+      return res.status(400).json({ message: 'Session is not active' });
+    }
+    const ttl = Number(req.body?.ttl) || 15;
+    const { token, expiresAt } = session.generateQrToken(ttl);
+    await session.save();
+    return res.json({ token, expiresAt, sessionId: session._id.toString() });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 export default router;

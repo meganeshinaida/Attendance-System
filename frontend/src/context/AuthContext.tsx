@@ -26,12 +26,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false));
   }, []);
 
-  const login = async (email: string, password: string, role?: Role) => {
-    const res = await api.post<{ token: string; user: User }>('/api/auth/login', {
-      email,
-      password,
-      role,
-    });
+  const login = async (identifier: string, password: string, role?: Role) => {
+    const isEmail = identifier.includes('@');
+    const body: Record<string, string> = { password };
+    if (isEmail) body.email = identifier;
+    else body.id = identifier;
+    if (role) body.role = role;
+    const res = await api.post<{ token: string; user: User }>('/api/auth/login', body);
     setToken(res.token);
     setUser(res.user);
   };

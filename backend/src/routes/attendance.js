@@ -15,8 +15,8 @@ router.use(auth);
 // POST /api/attendance/mark — student check-in, enforced server-side by IP.
 router.post('/mark', requireRole('student'), async (req, res, next) => {
   try {
-    const { sessionId } = z
-      .object({ sessionId: z.string().min(1) })
+    const { sessionId, qrToken } = z
+      .object({ sessionId: z.string().min(1), qrToken: z.string().min(1) })
       .parse(req.body || {});
 
     const session = await Session.findById(sessionId).populate('courseId');
@@ -50,6 +50,14 @@ router.post('/mark', requireRole('student'), async (req, res, next) => {
     const fresh = await maybeClose(session);
     if (fresh.status === 'closed') {
       return res.status(400).json({ message: 'This attendance session has closed.' });
+    }
+
+    const freshSession = await Session.findById(fresh._id);
+    if (!freshSession.qrToken || freshSession.qrToken !== qrToken) {
+      return res.status(400).json({ message: 'Invalid or expired QR code. Please scan the latest QR.' });
+    }
+    if (freshSession.qrExpiresAt && new Date() > freshSession.qrExpiresAt) {
+      return res.status(400).json({ message: 'QR code has expired. Please wait for a new one.' });
     }
 
     const existing = await AttendanceRecord.findOne({

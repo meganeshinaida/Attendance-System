@@ -58,11 +58,15 @@ router.post('/register', async (req, res, next) => {
 
 router.post('/login', async (req, res, next) => {
   try {
-    const { email, password, role } = req.body || {};
-    if (!email || !password) {
-      return res.status(400).json({ message: 'Email and password are required' });
+    const { email, id: studentId, password, role } = req.body || {};
+    const identifier = email || studentId;
+    if (!identifier || !password) {
+      return res.status(400).json({ message: 'ID/email and password are required' });
     }
-    const user = await User.findOne({ email: String(email).toLowerCase().trim() });
+    const lookup = String(identifier).toLowerCase().trim();
+    const user = await User.findOne({
+      $or: [{ email: lookup }, { studentIdOrStaffId: lookup }],
+    });
     const valid = user && (await bcrypt.compare(String(password), user.passwordHash));
     if (!valid || (user && !user.isActive)) {
       await logAudit({
