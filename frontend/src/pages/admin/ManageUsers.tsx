@@ -191,20 +191,19 @@ export default function ManageUsers() {
           <EmptyState icon="group_off" title="No users found" message="Try adjusting the search or filters." />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px]">
+            <table className="w-full min-w-[900px]">
               <thead>
                 <tr className="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
                   <th className="text-left px-4 py-3">User</th>
                   <th className="text-left px-4 py-3">Role</th>
                   <th className="text-left px-4 py-3">Department</th>
-                  <th className="text-left px-4 py-3">ID</th>
                   <th className="text-left px-4 py-3">Status</th>
                   <th className="text-right px-4 py-3">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant/20">
                 {filtered.map((u) => (
-                  <tr key={u.id} className="hover:bg-surface-container-lowest">
+                  <tr key={u.id} className="hover:bg-surface-container-lowest group transition-colors">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <Avatar name={u.name} className="w-9 h-9" />
@@ -218,7 +217,6 @@ export default function ManageUsers() {
                       <Badge status={roleBadge[u.role]}>{u.role}</Badge>
                     </td>
                     <td className="px-4 py-3 text-label-md text-on-surface-variant">{u.department || '—'}</td>
-                    <td className="px-4 py-3 text-label-md text-on-surface-variant">{u.studentIdOrStaffId || '—'}</td>
                     <td className="px-4 py-3">
                       <span className="inline-flex items-center gap-1.5 text-label-sm font-semibold">
                         <span
@@ -231,8 +229,8 @@ export default function ManageUsers() {
                         </span>
                       </span>
                     </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center justify-end gap-1">
+                    <td className="px-4 py-3 text-right">
+                      <div className="inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                         <button
                           onClick={() => openEdit(u)}
                           className="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-sky-blue transition-colors"

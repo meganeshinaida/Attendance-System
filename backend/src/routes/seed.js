@@ -22,14 +22,14 @@ if (process.env.NODE_ENV === 'production') {
         const user = await User.findOneAndUpdate(
           { email: u.email },
           {
-            $setOnInsert: {
+            $set: {
               name: u.name,
               role: u.role,
               studentIdOrStaffId: u.studentIdOrStaffId,
               department: u.department,
               isActive: true,
+              passwordHash,
             },
-            $set: { passwordHash },
           },
           { new: true, upsert: true }
         );
@@ -42,7 +42,7 @@ if (process.env.NODE_ENV === 'production') {
         const course = await Course.findOneAndUpdate(
           { code: c.code },
           {
-            $setOnInsert: {
+            $set: {
               name: c.name,
               semester: c.semester,
               lecturerId: lecturer?._id || null,
