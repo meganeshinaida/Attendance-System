@@ -185,6 +185,9 @@ router.post('/', requireRole('lecturer', 'admin'), async (req, res, next) => {
       allowedIpRange: await getAllowedIpRange(),
     });
 
+    session.generateQrToken(15);
+    await session.save();
+
     await logAudit({
       userId: req.userId,
       userName: req.user.name,

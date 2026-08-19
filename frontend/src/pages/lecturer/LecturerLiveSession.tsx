@@ -117,6 +117,10 @@ export default function LecturerLiveSession() {
     }
   };
 
+  const triggerVerification = async () => {
+    await rotateQr();
+  };
+
   const editStatus = async (entry: RosterEntry, status: 'present' | 'late' | 'absent') => {
     try {
       await api.post('/api/attendance/manual', { sessionId: id, studentId: entry.studentId, status });
@@ -166,6 +170,14 @@ export default function LecturerLiveSession() {
           </div>
         </div>
         <div className="flex items-center gap-2 relative z-10">
+          <Button
+            variant="outline"
+            size="md"
+            icon="refresh"
+            onClick={triggerVerification}
+          >
+            Trigger Verification
+          </Button>
           <Button variant="danger" size="md" icon="stop_circle" loading={closing} onClick={closeSession}>
             End Session
           </Button>
