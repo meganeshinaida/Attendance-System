@@ -23,7 +23,11 @@ app.set('trust proxy', 1);
 app.use(helmet());
 app.use(
   cors({
-    origin: config.clientOrigins.length === 1 ? config.clientOrigins[0] : config.clientOrigins,
+    origin: config.clientOrigins.includes('*')
+      ? true
+      : config.clientOrigins.length === 1
+        ? config.clientOrigins[0]
+        : config.clientOrigins,
     credentials: true,
   })
 );
