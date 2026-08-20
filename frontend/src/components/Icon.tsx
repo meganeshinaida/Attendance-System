@@ -35,6 +35,20 @@ import {
   MdBadge,
   MdHelpOutline,
   MdPhotoCamera,
+  MdAdd,
+  MdEventBusy,
+  MdEventAvailable,
+  MdFactCheck,
+  MdGroupOff,
+  MdPictureAsPdf,
+  MdPlayArrow,
+  MdRocketLaunch,
+  MdSearchOff,
+  MdSensors,
+  MdStopCircle,
+  MdTableView,
+  MdVerifiedUser,
+  MdWifiTethering,
 } from 'react-icons/md';
 import { cn } from '../lib/utils';
 
@@ -75,6 +89,20 @@ const ICONS: Record<string, Glyph> = {
   shield_person: MdAdminPanelSettings,
   badge: MdBadge,
   photo_camera: MdPhotoCamera,
+  add: MdAdd,
+  event_busy: MdEventBusy,
+  event_available: MdEventAvailable,
+  fact_check: MdFactCheck,
+  group_off: MdGroupOff,
+  picture_as_pdf: MdPictureAsPdf,
+  play_arrow: MdPlayArrow,
+  rocket_launch: MdRocketLaunch,
+  search_off: MdSearchOff,
+  sensors: MdSensors,
+  stop_circle: MdStopCircle,
+  table_view: MdTableView,
+  verified_user: MdVerifiedUser,
+  wifi_tethering: MdWifiTethering,
 };
 
 interface IconProps {

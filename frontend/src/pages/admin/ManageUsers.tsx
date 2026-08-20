@@ -230,7 +230,7 @@ export default function ManageUsers() {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <div className="inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="inline-flex items-center gap-1">
                         <button
                           onClick={() => openEdit(u)}
                           className="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-sky-blue transition-colors"
