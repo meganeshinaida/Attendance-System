@@ -34,6 +34,7 @@ import {
   MdAdminPanelSettings,
   MdBadge,
   MdHelpOutline,
+  MdPhotoCamera,
 } from 'react-icons/md';
 import { cn } from '../lib/utils';
 
@@ -73,6 +74,7 @@ const ICONS: Record<string, Glyph> = {
   face: MdFace,
   shield_person: MdAdminPanelSettings,
   badge: MdBadge,
+  photo_camera: MdPhotoCamera,
 };
 
 interface IconProps {

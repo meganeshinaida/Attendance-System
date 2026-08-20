@@ -8,6 +8,7 @@ import { Icon } from '../../components/Icon';
 import { ProgressRing } from '../../components/ProgressRing';
 import { Spinner } from '../../components/Spinner';
 import { EmptyState } from '../../components/EmptyState';
+import { QrScanner } from '../../components/QrScanner';
 import { api } from '../../lib/api';
 import { formatCountdown } from '../../lib/utils';
 import type { Course, Session, StudentHistory } from '../../lib/types';
@@ -30,6 +31,7 @@ export default function StudentDashboard() {
   const [marking, setMarking] = useState<string | null>(null);
   const [marked, setMarked] = useState<Record<string, string>>({});
   const [qrInputs, setQrInputs] = useState<Record<string, string>>({});
+  const [scanning, setScanning] = useState<string | null>(null);
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
@@ -56,9 +58,9 @@ export default function StudentDashboard() {
     return () => clearInterval(poll);
   }, [load]);
 
-  const markPresent = async (session: ActiveSession) => {
+  const markPresent = async (session: ActiveSession, overrideToken?: string) => {
     if (marking) return;
-    const qrToken = qrInputs[session.id] || '';
+    const qrToken = overrideToken || qrInputs[session.id] || '';
     if (!qrToken.trim()) {
       setError('Please enter the QR code displayed by your lecturer.');
       return;
@@ -136,27 +138,69 @@ export default function StudentDashboard() {
                         </div>
                       ) : (
                         <div className="space-y-3">
-                          <div>
-                            <label className="text-label-sm text-on-surface-variant mb-1 block font-medium">
-                              Enter QR code from lecturer
-                            </label>
-                            <input
-                              value={qrInputs[s.id] || ''}
-                              onChange={(e) => setQrInputs((prev) => ({ ...prev, [s.id]: e.target.value }))}
-                              placeholder="Paste or type the QR code here"
-                              className="w-full px-4 py-2.5 bg-surface-white border border-deep-navy/20 rounded-lg focus:border-sky-blue focus:ring-1 focus:ring-sky-blue outline-none text-label-md font-mono"
-                            />
-                          </div>
-                          <Button
-                            variant="gold"
-                            size="lg"
-                            icon="wifi_tethering"
-                            loading={marking === s.id}
-                            onClick={() => markPresent(s)}
-                            className="w-full"
-                          >
-                            Mark Present
-                          </Button>
+                          {scanning === s.id ? (
+                            <div className="space-y-3">
+                              <QrScanner
+                                className="bg-surface-white rounded-xl p-2 border border-outline-variant/30"
+                                onScan={(code) => {
+                                  setScanning(null);
+                                  setQrInputs((prev) => ({ ...prev, [s.id]: code }));
+                                  markPresent(s, code);
+                                }}
+                                onError={(msg) => {
+                                  setScanning(null);
+                                  setError(msg);
+                                }}
+                              />
+                              <Button
+                                variant="outline"
+                                size="md"
+                                icon="close"
+                                onClick={() => setScanning(null)}
+                                className="w-full"
+                              >
+                                Cancel Scan
+                              </Button>
+                            </div>
+                          ) : (
+                            <>
+                              <Button
+                                variant="primary"
+                                size="lg"
+                                icon="photo_camera"
+                                onClick={() => setScanning(s.id)}
+                                className="w-full"
+                              >
+                                Scan QR Code
+                              </Button>
+                              <div className="flex items-center gap-3">
+                                <div className="flex-1 h-px bg-outline-variant/40" />
+                                <span className="text-label-sm text-on-surface-variant">or</span>
+                                <div className="flex-1 h-px bg-outline-variant/40" />
+                              </div>
+                              <div>
+                                <label className="text-label-sm text-on-surface-variant mb-1 block font-medium">
+                                  Enter QR code manually
+                                </label>
+                                <input
+                                  value={qrInputs[s.id] || ''}
+                                  onChange={(e) => setQrInputs((prev) => ({ ...prev, [s.id]: e.target.value }))}
+                                  placeholder="Paste or type the QR code here"
+                                  className="w-full px-4 py-2.5 bg-surface-white border border-deep-navy/20 rounded-lg focus:border-sky-blue focus:ring-1 focus:ring-sky-blue outline-none text-label-md font-mono"
+                                />
+                              </div>
+                              <Button
+                                variant="gold"
+                                size="lg"
+                                icon="wifi_tethering"
+                                loading={marking === s.id}
+                                onClick={() => markPresent(s)}
+                                className="w-full"
+                              >
+                                Mark Present
+                              </Button>
+                            </>
+                          )}
                         </div>
                       )}
                       {!checked && (
