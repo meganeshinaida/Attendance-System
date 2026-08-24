@@ -49,6 +49,7 @@ import {
   MdTableView,
   MdVerifiedUser,
   MdWifiTethering,
+  MdNotificationsActive,
 } from 'react-icons/md';
 import { cn } from '../lib/utils';
 
@@ -103,6 +104,7 @@ const ICONS: Record<string, Glyph> = {
   table_view: MdTableView,
   verified_user: MdVerifiedUser,
   wifi_tethering: MdWifiTethering,
+  notifications_active: MdNotificationsActive,
 };
 
 interface IconProps {

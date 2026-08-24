@@ -10,6 +10,7 @@ import { Spinner } from '../../components/Spinner';
 import { EmptyState } from '../../components/EmptyState';
 import { QrScanner } from '../../components/QrScanner';
 import { api } from '../../lib/api';
+import { useSocket } from '../../lib/socket';
 import { formatCountdown } from '../../lib/utils';
 import type { Course, Session, StudentHistory } from '../../lib/types';
 
@@ -33,6 +34,33 @@ export default function StudentDashboard() {
   const [qrInputs, setQrInputs] = useState<Record<string, string>>({});
   const [scanning, setScanning] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [qrNotification, setQrNotification] = useState<string | null>(null);
+  const { socket, connected } = useSocket();
+
+  useEffect(() => {
+    if (!socket || !connected) return;
+
+    const onQrUpdate = (data: { sessionId: string; courseId: string; token: string; expiresAt: string }) => {
+      setQrInputs((prev) => ({ ...prev, [data.sessionId]: data.token }));
+      setQrNotification(data.courseId);
+      setTimeout(() => setQrNotification(null), 3000);
+    };
+
+    socket.on('qr-update', onQrUpdate);
+    return () => { socket.off('qr-update', onQrUpdate); };
+  }, [socket, connected]);
+
+  useEffect(() => {
+    if (!socket || !connected) return;
+    activeSessions.forEach((s) => {
+      if (s.course?.id) socket.emit('join-course', s.course.id);
+    });
+    return () => {
+      activeSessions.forEach((s) => {
+        if (s.course?.id) socket.emit('leave-course', s.course.id);
+      });
+    };
+  }, [socket, connected, activeSessions]);
 
   const load = useCallback(async () => {
     try {
@@ -103,6 +131,13 @@ export default function StudentDashboard() {
             </div>
           )}
 
+          {qrNotification && (
+            <div className="mb-gutter bg-sky-blue/10 border border-sky-blue/30 rounded-xl px-4 py-3 text-label-md text-primary flex items-center gap-2 animate-slideDown">
+              <Icon name="notifications_active" className="text-[20px]" />
+              New QR code received — auto-filled below. Scan or enter it to mark attendance.
+            </div>
+          )}
+
           {activeSessions.length > 0 && (
             <div className="mb-gutter space-y-4">
               {activeSessions.map((s) => {
@@ -110,7 +145,7 @@ export default function StudentDashboard() {
                 return (
                   <div
                     key={s.id}
-                    className="rounded-xl border border-academic-gold/50 bg-academic-gold/10 p-card-padding relative overflow-hidden"
+                    className="rounded-xl border border-academic-gold/50 bg-academic-gold/10 p-card-padding relative overflow-hidden animate-slideUp"
                   >
                     <div className="absolute right-0 top-0 w-24 h-24 bg-academic-gold/20 rounded-bl-full" />
                     <div className="relative">
@@ -222,7 +257,7 @@ export default function StudentDashboard() {
 
           <h3 className="font-headline-md text-headline-md text-deep-navy mb-4">Enrolled Courses</h3>
           {courses.length === 0 ? (
-            <div className="bg-surface-white rounded-xl shadow-card">
+            <div className="bg-surface-white rounded-xl shadow-card animate-fadeIn">
               <EmptyState icon="menu_book" title="No courses enrolled" message="Your enrolled courses will appear here." />
             </div>
           ) : (
@@ -231,7 +266,7 @@ export default function StudentDashboard() {
                 <button
                   key={c.id}
                   onClick={() => navigate(`/student/course/${c.id}`)}
-                  className="group text-left bg-surface-white rounded-xl shadow-card border-l-4 border-sky-blue p-card-padding hover:shadow-lg transition-shadow"
+                  className="group text-left bg-surface-white rounded-xl shadow-card border-l-4 border-sky-blue p-card-padding hover:shadow-lg transition-shadow hover-lift"
                 >
                   <div className="flex items-start justify-between">
                     <div>

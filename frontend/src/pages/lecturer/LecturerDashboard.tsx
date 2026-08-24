@@ -99,7 +99,7 @@ export default function LecturerDashboard() {
             {courses.map((c) => (
               <div
                 key={c.id}
-                className="relative overflow-hidden bg-surface-white rounded-xl shadow-card border-l-4 border-sky-blue p-card-padding"
+                className="relative overflow-hidden bg-surface-white rounded-xl shadow-card border-l-4 border-sky-blue p-card-padding hover-lift"
               >
                 <Icon
                   name="menu_book"
@@ -145,7 +145,7 @@ export default function LecturerDashboard() {
               </div>
             ))}
             {courses.length === 0 && (
-              <div className="md:col-span-2 xl:col-span-3">
+              <div className="md:col-span-2 xl:col-span-3 animate-fadeIn">
                 <EmptyState icon="menu_book" title="No courses assigned yet" message="Contact an admin to get assigned to courses." />
               </div>
             )}
@@ -159,7 +159,9 @@ export default function LecturerDashboard() {
               </Button>
             </div>
             {pastSessions.length === 0 ? (
-              <EmptyState icon="history" title="No past sessions" message="Sessions you run will appear here." />
+              <div className="animate-fadeIn">
+                <EmptyState icon="history" title="No past sessions" message="Sessions you run will appear here." />
+              </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px]">
@@ -174,7 +176,7 @@ export default function LecturerDashboard() {
                   </thead>
                   <tbody className="divide-y divide-outline-variant/20">
                     {pastSessions.map((s) => (
-                      <tr key={s.id} className="hover:bg-surface-container-lowest">
+                      <tr key={s.id} className="hover:bg-surface-container-lowest hover-lift">
                         <td className="px-4 py-3 text-label-md text-on-surface">{formatDate(s.startTime)}</td>
                         <td className="px-4 py-3 text-label-md text-on-surface font-semibold">
                           {s.course?.code || '—'} {s.course?.name ? `· ${s.course.name}` : ''}

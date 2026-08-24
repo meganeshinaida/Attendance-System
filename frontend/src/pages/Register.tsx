@@ -60,7 +60,7 @@ export default function Register() {
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-surface-container-high rounded-full blur-3xl opacity-70" />
       <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-primary-fixed blur-3xl opacity-50" />
 
-      <div className="relative w-full max-w-[880px] bg-surface-white rounded-xl shadow-card border border-outline-variant/30 overflow-hidden grid md:grid-cols-2">
+      <div className="relative w-full max-w-[880px] bg-surface-white rounded-xl shadow-card border border-outline-variant/30 overflow-hidden grid md:grid-cols-2 animate-scaleIn">
         <div className="relative hidden md:block min-h-[560px]">
           <img
             src={campusImg}

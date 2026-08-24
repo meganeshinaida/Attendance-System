@@ -100,6 +100,7 @@ export default function AdminDashboard() {
               tint="bg-sky-blue/5"
               iconColor="text-sky-blue"
               footer={<span className="text-label-sm text-on-surface-variant">Enrolled this semester</span>}
+              className="hover-lift"
             />
             <StatCard
               label="Total Lecturers"
@@ -108,6 +109,7 @@ export default function AdminDashboard() {
               tint="bg-tertiary-container/5"
               iconColor="text-tertiary"
               footer={<span className="text-label-sm text-on-surface-variant">Across all faculties</span>}
+              className="hover-lift"
             />
             <StatCard
               label="Active Sessions Today"
@@ -116,6 +118,7 @@ export default function AdminDashboard() {
               tint="bg-academic-gold/5"
               iconColor="text-tertiary"
               footer={<span className="text-label-sm text-on-surface-variant">Currently live</span>}
+              className="hover-lift"
             />
             <StatCard
               label="Overall Attendance Rate"
@@ -124,6 +127,7 @@ export default function AdminDashboard() {
               tint="bg-emerald-50"
               iconColor="text-emerald-600"
               footer={<span className="text-label-sm text-on-surface-variant">Present + late</span>}
+              className="hover-lift"
             />
           </div>
 
@@ -135,7 +139,9 @@ export default function AdminDashboard() {
               </Button>
             </div>
             {overview.recentLogs.length === 0 ? (
-              <EmptyState icon="history_edu" title="No activity yet" />
+              <div className="animate-fadeIn">
+                <EmptyState icon="history_edu" title="No activity yet" />
+              </div>
             ) : (
               <div className="divide-y divide-outline-variant/20">
                 {overview.recentLogs.map((log) => {

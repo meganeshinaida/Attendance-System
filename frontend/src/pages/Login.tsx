@@ -51,7 +51,7 @@ export default function Login() {
         </div>
 
         {/* Login Card */}
-        <div className="bg-surface-white rounded-xl shadow-xl p-6 relative overflow-hidden">
+        <div className="bg-surface-white rounded-xl shadow-xl p-6 relative overflow-hidden animate-scaleIn">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-deep-navy to-academic-gold" />
 
           {/* Role Toggle */}

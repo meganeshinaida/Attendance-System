@@ -1,4 +1,6 @@
 import express from 'express';
+import { createServer } from 'http';
+import { Server } from 'socket.io';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
@@ -18,6 +20,19 @@ import seedRoutes from './routes/seed.js';
 import { closeAllExpired } from './services/sessionService.js';
 
 const app = express();
+const httpServer = createServer(app);
+const io = new Server(httpServer, {
+  cors: {
+    origin: config.clientOrigins.includes('*')
+      ? true
+      : config.clientOrigins.length === 1
+        ? config.clientOrigins[0]
+        : config.clientOrigins,
+    credentials: true,
+  },
+});
+
+export { io };
 
 app.set('trust proxy', 1);
 app.use(helmet());
@@ -46,6 +61,23 @@ app.use('/api/audit-logs', auditLogRoutes);
 app.use('/api/settings', settingRoutes);
 app.use('/api/seed', seedRoutes);
 
+io.on('connection', (socket) => {
+  console.log(`[ws] client connected: ${socket.id}`);
+
+  socket.on('join-course', (courseId) => {
+    socket.join(`course:${courseId}`);
+    console.log(`[ws] ${socket.id} joined course:${courseId}`);
+  });
+
+  socket.on('leave-course', (courseId) => {
+    socket.leave(`course:${courseId}`);
+  });
+
+  socket.on('disconnect', () => {
+    console.log(`[ws] client disconnected: ${socket.id}`);
+  });
+});
+
 app.use((req, res) => res.status(404).json({ message: 'Not found' }));
 
 // eslint-disable-next-line no-unused-vars
@@ -58,11 +90,10 @@ app.use((err, req, res, next) => {
 
 async function start() {
   await connectDb();
-  app.listen(config.port, () => {
-    console.log(`[server] YIBS Attendance API listening on http://localhost:${config.port}`);
+  httpServer.listen(config.port, '0.0.0.0', () => {
+    console.log(`[server] YIBS Attendance API listening on http://0.0.0.0:${config.port}`);
   });
 
-  // Auto-close expired sessions every 30s
   setInterval(async () => {
     try {
       const n = await closeAllExpired();

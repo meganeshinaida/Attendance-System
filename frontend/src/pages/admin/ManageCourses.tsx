@@ -176,7 +176,7 @@ export default function ManageCourses() {
       {loading ? (
         <Spinner />
       ) : courses.length === 0 ? (
-        <div className="bg-surface-white rounded-xl shadow-card">
+        <div className="bg-surface-white rounded-xl shadow-card animate-fadeIn">
           <EmptyState icon="menu_book" title="No courses yet" message="Click Add Course to create the first one." />
         </div>
       ) : (
@@ -184,7 +184,7 @@ export default function ManageCourses() {
           {courses.map((c) => (
             <div
               key={c.id}
-              className="group relative overflow-hidden bg-surface-white rounded-xl shadow-card border-l-4 border-sky-blue p-card-padding"
+              className="group relative overflow-hidden bg-surface-white rounded-xl shadow-card border-l-4 border-sky-blue p-card-padding hover-lift"
             >
               <Icon
                 name="menu_book"

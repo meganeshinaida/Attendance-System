@@ -8,6 +8,7 @@ import { auth, requireRole } from '../middleware/auth.js';
 import { logAudit, getClientIp } from '../services/audit.js';
 import { getAllowedIpRange } from '../services/settings.js';
 import { closeSession, maybeClose } from '../services/sessionService.js';
+import { io } from '../index.js';
 
 const router = Router();
 router.use(auth);
@@ -188,6 +189,13 @@ router.post('/', requireRole('lecturer', 'admin'), async (req, res, next) => {
     session.generateQrToken(15);
     await session.save();
 
+    io.to(`course:${course._id}`).emit('qr-update', {
+      sessionId: session._id.toString(),
+      courseId: course._id.toString(),
+      token: session.qrToken,
+      expiresAt: session.qrExpiresAt,
+    });
+
     await logAudit({
       userId: req.userId,
       userName: req.user.name,
@@ -247,6 +255,14 @@ router.post('/:id/qr', requireRole('lecturer', 'admin'), async (req, res, next) 
     const ttl = Number(req.body?.ttl) || 15;
     const { token, expiresAt } = session.generateQrToken(ttl);
     await session.save();
+
+    io.to(`course:${session.courseId}`).emit('qr-update', {
+      sessionId: session._id.toString(),
+      courseId: session.courseId.toString(),
+      token,
+      expiresAt,
+    });
+
     return res.json({ token, expiresAt, sessionId: session._id.toString() });
   } catch (err) {
     return next(err);

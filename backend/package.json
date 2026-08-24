@@ -25,6 +25,7 @@
     "mongoose": "^8.9.0",
     "morgan": "^1.10.0",
     "pdfkit": "^0.19.1",
+    "socket.io": "^4.8.3",
     "zod": "^3.24.0"
   },
   "devDependencies": {

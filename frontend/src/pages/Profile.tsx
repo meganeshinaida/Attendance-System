@@ -97,7 +97,7 @@ export default function Profile() {
       subtitle="View and update your account details"
     >
       <div className="max-w-2xl mx-auto flex flex-col gap-6">
-        <section className="bg-surface-white rounded-xl shadow-card border border-outline-variant/30 p-card-padding">
+        <section className="bg-surface-white rounded-xl shadow-card border border-outline-variant/30 p-card-padding hover-lift">
           <div className="flex items-center gap-4">
             <Avatar name={user.name} className="w-16 h-16 text-headline-md" />
             <div className="min-w-0">
